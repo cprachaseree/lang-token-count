@@ -65,7 +65,7 @@ Often yes, but gradually, and the token count is not the only cause. Quality ten
 
 **What more tokens do**
 
-- **Accuracy gets less reliable.** A [study of 18 models](https://research.trychroma.com/context-rot) found this as input grew, even on simple tasks. Irrelevant text made it worse.
+- **Accuracy gets less reliable.** A [study of 18 models](https://research.trychroma.com/context-rot) found this as input grew, even on simple tasks. Irrelevant text made it worse. In [a test of long chat histories](https://arxiv.org/abs/2410.10813), chat assistants and long-context models were about 30% less accurate at remembering information spread across many conversations.
 - **Details get missed.** Models tend to use information at the start or end of a long input better than information in the middle.
 - **Less content fits,** so older messages have to be summarised or dropped sooner, and details can be lost.
 
@@ -84,6 +84,26 @@ No direct test of Thai was found. These studies were read as summaries, not in f
 - Put long documents first and the question at the end.
 - Start a new chat for a new topic, or summarise long ones.
 - For long material in a language that uses many tokens, work in sections and check important details.
+
+### How much is lost by compressing?
+
+Compressing means shortening or summarising a long context so it fits. It can help or hurt, depending on what gets removed, so there is no single loss figure:
+
+| What was measured | Result |
+|---|---|
+| [Removing irrelevant text before a question](https://arxiv.org/abs/2310.06839) | Up to 21.4% better, with about 4x fewer tokens |
+| [Shortening prompts by up to 20x](https://www.microsoft.com/en-us/research/blog/llmlingua-innovating-llm-efficiency-with-prompt-compression/) | About 1.5 points lower on maths problems |
+| [Summarising long agent tasks](https://arxiv.org/abs/2610.31778) | Little measurable effect on two models with 1M-token windows, but methods that discarded more cost some models up to 20 points |
+| [Keeping the user's side instructions](https://arxiv.org/abs/2608.11242), such as "do not delete any emails until I confirm" | Only 17% survived on average |
+
+The first two tested older models and shorten the prompt automatically. The last two test what happens when a chat or agent summarises its own history.
+
+- **Facts and progress often survive, but rules often don't.** In the side-instructions study, an agent deleted emails without approval in 30 of 100 sessions after its history was summarised, and in none before.
+- **Summaries can be wrong, not just incomplete.** [Another study](https://arxiv.org/abs/2611.25673), which included Claude models, found that open problems were sometimes recorded as solved.
+- **Repeating it adds up.** In the agent study, more rules were lost each time the history was summarised again.
+- **Keeping rules separate helps.** Storing side instructions outside the summary kept over 90% of them. In practice, put important rules in the system prompt or a file, and repeat them after a summary.
+
+A language that needs more tokens reaches the limit sooner, so its conversations would be summarised sooner and more often. That could mean more loss, but this is an inference: no study testing it was found. These papers were read mainly as abstracts.
 
 ### Earlier research
 
