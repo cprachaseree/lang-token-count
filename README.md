@@ -43,7 +43,7 @@ cost = input tokens x input price + output tokens x output price
 
 *\* Haiku 5.5 costs $0.50 for input and $2.50 for output when a prompt is over 100,000 tokens.*
 
-Prices are from the [pricing page](https://platform.claude.com/docs/en/about-claude/pricing) and context sizes from the [models page](https://platform.claude.com/docs/en/models/overview), both checked on 27 December 2026.
+Prices are from the [pricing page](https://platform.claude.com/docs/en/about-claude/pricing) [[1]](#ref-1) and context sizes from the [models page](https://platform.claude.com/docs/en/models/overview) [[2]](#ref-2), both checked on 27 December 2026.
 
 - **Output costs five times as much as input** on all six models. A model's thinking is billed as output.
 - **Prompt caching** makes repeated input much cheaper. Reading from the cache costs 2.5% to 10% of the input price, depending on the model, but saving text to it costs more than normal input.
@@ -51,7 +51,7 @@ Prices are from the [pricing page](https://platform.claude.com/docs/en/about-cla
 
 ### Context windows
 
-The [context window](https://platform.claude.com/docs/en/build-with-claude/context-windows) is a model's working memory for one request. Everything counts towards it: the system prompt, tools, conversation history, files, and the new reply, including its thinking.
+The [context window](https://platform.claude.com/docs/en/build-with-claude/context-windows) [[3]](#ref-3) is a model's working memory for one request. Everything counts towards it: the system prompt, tools, conversation history, files, and the new reply, including its thinking.
 
 - **How big it is:** Anthropic estimates that 1M tokens is about 555,000 words on the newer tokenizer and about 750,000 on the older one.
 - **How it fills:** the API normally keeps no memory between requests, so the whole conversation is sent again each turn. If every turn adds 1,000 tokens, turn 10 sends about 10,000 tokens, and the ten turns together send about 55,000.
@@ -70,15 +70,19 @@ Often yes, but gradually, and the token count is not the only cause. Quality ten
   <img src="charts/conversation-light.svg" alt="Line chart. If each turn adds 1,000 tokens in English, a 1M-token window fills at turn 1,000 in English and turn 482 in Thai.">
 </picture>
 
+*Source: calculated from this project's counts in [results.csv](results.csv).*
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/conversation-cost-dark.svg">
   <img src="charts/conversation-cost-light.svg" alt="Bar chart of input cost for a 100-turn chat on Opus 5.6 without caching: English $20.20, Thai $41.87, Chinese $20.35.">
 </picture>
 
+*Source: calculated from this project's counts in [results.csv](results.csv) and Anthropic's prices [[1]](#ref-1).*
+
 These two charts are calculated, not measured. They assume the ratios from this test hold for a whole conversation, and leave out the cost of replies. Prompt caching would lower the cost for every language.
 
-- **Accuracy gets less reliable.** A [study of 18 models](https://research.trychroma.com/context-rot) found this as input grew, even on simple tasks. Irrelevant text made it worse. In [a test of long chat histories](https://arxiv.org/abs/2410.10813), chat assistants and long-context models were about 30% less accurate at remembering information spread across many conversations.
-- **Details get missed.** Models tend to use information at the start or end of a long input better than information in the middle.
+- **Accuracy gets less reliable.** A [study of 18 models](https://research.trychroma.com/context-rot) [[4]](#ref-4) found this as input grew, even on simple tasks. Irrelevant text made it worse. In [a test of long chat histories](https://arxiv.org/abs/2410.10813) [[5]](#ref-5), chat assistants and long-context models were about 30% less accurate at remembering information spread across many conversations.
+- **Details get missed.** Models tend to use information at the start or end of a long input better than information in the middle [[6]](#ref-6).
 - **Less content fits,** so older messages have to be summarised or dropped sooner, and details can be lost.
 
 **Whether this affects some languages more**
@@ -88,13 +92,17 @@ These two charts are calculated, not measured. They assume the ratios from this 
   <img src="charts/language-gap-light.svg" alt="Bar chart. Accuracy gap between the five languages with most and least data: 11 points at 8K tokens, 34 points at 128K tokens.">
 </picture>
 
+*Source: Kim et al. (2025) [[7]](#ref-7).*
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/language-accuracy-dark.svg">
   <img src="charts/language-accuracy-light.svg" alt="Bar chart of accuracy at 64K and 128K tokens: Polish 88%, English 83.9%, Chinese 62.1%.">
 </picture>
 
-- **The gap grows with length.** In a [26-language benchmark](https://arxiv.org/abs/2503.01996), the accuracy gap between the five languages with the most data and the five with the least grew from 11 points at 8K tokens to 34 points at 128K. Data here means the size of each language's Wikipedia.
-- **Splitting words into more pieces is linked to worse results.** [Another multilingual study](https://arxiv.org/pdf/2409.18006) found that models did better on long contexts when text was split less.
+*Source: Kim et al. (2025) [[7]](#ref-7).*
+
+- **The gap grows with length.** In a [26-language benchmark](https://arxiv.org/abs/2503.01996) [[7]](#ref-7), the accuracy gap between the five languages with the most data and the five with the least grew from 11 points at 8K tokens to 34 points at 128K. Data here means the size of each language's Wikipedia.
+- **Splitting words into more pieces is linked to worse results.** [Another multilingual study](https://arxiv.org/pdf/2409.18006) [[8]](#ref-8) found that models did better on long contexts when text was split less.
 - **Token count doesn't explain everything.** The 26-language benchmark also compared languages using the same amount of information instead of the same number of tokens, and the gaps remained. Training data is a likely reason.
 - **A low token count doesn't guarantee quality.** In that benchmark, English came 6th and Chinese 4th from last, partly because models often said an answer was missing when it was there.
 
@@ -103,7 +111,7 @@ No direct test of Thai was found. The benchmark did not test Claude, and most of
 **What helps**
 
 - Send only the relevant text.
-- Put long documents first and the question at the end.
+- Put long documents first and the question at the end, as Anthropic recommends for long prompts [[9]](#ref-9).
 - Start a new chat for a new topic, or summarise long ones.
 - For long material in a language that uses many tokens, work in sections and check important details.
 
@@ -113,20 +121,22 @@ Compressing means shortening or summarising a long context so it fits. It can he
 
 | What was measured | Result |
 |---|---|
-| [Removing irrelevant text before a question](https://arxiv.org/abs/2310.06839) | Up to 21.4% better, with about 4x fewer tokens |
-| [Shortening prompts by up to 20x](https://www.microsoft.com/en-us/research/blog/llmlingua-innovating-llm-efficiency-with-prompt-compression/) | About 1.5 points lower on maths problems |
-| [Summarising long agent tasks](https://arxiv.org/abs/2610.31778) | Little measurable effect on two models with 1M-token windows, but methods that discarded more cost some models up to 20 points |
-| [Keeping the user's side instructions](https://arxiv.org/abs/2608.11242), such as "do not delete any emails until I confirm" | Only 17% survived on average |
+| [Removing irrelevant text before a question](https://arxiv.org/abs/2310.06839) [[10]](#ref-10) | Up to 21.4% better, with about 4x fewer tokens |
+| [Shortening prompts by up to 20x](https://www.microsoft.com/en-us/research/blog/llmlingua-innovating-llm-efficiency-with-prompt-compression/) [[11]](#ref-11) | About 1.5 points lower on maths problems |
+| [Summarising long agent tasks](https://arxiv.org/abs/2610.31778) [[12]](#ref-12) | Little measurable effect on two models with 1M-token windows, but methods that discarded more cost some models up to 20 points |
+| [Keeping the user's side instructions](https://arxiv.org/abs/2608.11242) [[13]](#ref-13), such as "do not delete any emails until I confirm" | Only 17% survived on average |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/compression-dark.svg">
   <img src="charts/compression-light.svg" alt="Bar chart. Rules kept: 17% with an ordinary summary, over 90% when stored separately. Emails deleted without approval: 0 of 100 sessions before summarising, 30 of 100 after.">
 </picture>
 
+*Source: Wang et al. (2026) [[13]](#ref-13).*
+
 The first two tested older models and shorten the prompt automatically. The last two test what happens when a chat or agent summarises its own history.
 
 - **Facts and progress often survive, but rules often don't.** In the side-instructions study, an agent deleted emails without approval in 30 of 100 sessions after its history was summarised, and in none before.
-- **Summaries can be wrong, not just incomplete.** [Another study](https://arxiv.org/abs/2611.25673), which included Claude models, found that open problems were sometimes recorded as solved.
+- **Summaries can be wrong, not just incomplete.** [Another study](https://arxiv.org/abs/2611.25673) [[14]](#ref-14), which included Claude models, found that open problems were sometimes recorded as solved.
 - **Repeating it adds up.** In the agent study, more rules were lost each time the history was summarised again.
 - **Keeping rules separate helps.** Storing side instructions outside the summary kept over 90% of them. In practice, put important rules in the system prompt or a file, and repeat them after a summary.
 
@@ -136,11 +146,11 @@ A language that needs more tokens reaches the limit sooner, so its conversations
 
 Most of these studies used older, non-Claude tokenizers, so they don't predict this script's results. Some were read only as abstracts.
 
-- **Length:** the same text can differ by up to about 15x between languages in some tokenizers ([Petrov et al., 2023](https://arxiv.org/abs/2305.15425)).
-- **Cost:** a study of 22 languages found that speakers of many languages pay more for worse results ([Ahia et al., 2023](https://aclanthology.org/2023.emnlp-main.614/)).
-- **Quality:** more tokens per word went with lower accuracy in all 50 model and subject pairs tested, 12 of them significant after correction ([Lundin et al.](https://arxiv.org/html/2509.05486)). This is a correlation: languages with more tokens per word also tend to have less training data. The study covered African languages, not Thai or Chinese.
-- **Thai:** GPT-2's tokenizer needed 3.8x more tokens for Thai than a small Thai-trained one (earlier work cited in the [Typhoon paper](https://arxiv.org/html/2312.13951v1)).
-- **Chinese:** splitting characters into smaller parts gave shorter sequences with similar task performance ([Si et al.](https://arxiv.org/abs/2106.00400)).
+- **Length:** the same text can differ by up to about 15x between languages in some tokenizers ([Petrov et al., 2023](https://arxiv.org/abs/2305.15425) [[15]](#ref-15)).
+- **Cost:** a study of 22 languages found that speakers of many languages pay more for worse results ([Ahia et al., 2023](https://aclanthology.org/2023.emnlp-main.614/) [[16]](#ref-16)).
+- **Quality:** more tokens per word went with lower accuracy in all 50 model and subject pairs tested, 12 of them significant after correction ([Lundin et al.](https://arxiv.org/html/2509.05486) [[17]](#ref-17)). This is a correlation: languages with more tokens per word also tend to have less training data. The study covered African languages, not Thai or Chinese.
+- **Thai:** GPT-2's tokenizer needed 3.8x more tokens for Thai than a small Thai-trained one (earlier work cited in the [Typhoon paper](https://arxiv.org/html/2312.13951v1) [[18]](#ref-18)).
+- **Chinese:** splitting characters into smaller parts gave shorter sequences with similar task performance ([Si et al.](https://arxiv.org/abs/2106.00400) [[19]](#ref-19)).
 
 #### Training data
 
@@ -151,13 +161,15 @@ No language breakdown was found for Claude's training data. Public web data give
   <img src="charts/web-data-light.svg" alt="Bar chart. Share of Common Crawl web pages: English 44.19%, Chinese 4.42%, Thai 0.35%.">
 </picture>
 
-- **Web pages:** the chart shows [Common Crawl](https://commoncrawl.github.io/cc-crawl-statistics/plots/languages), a public web archive that many AI models draw on.
-- **One model's training data:** [Llama 2](https://arxiv.org/pdf/2410.05873) was trained on 89.70% English and 0.13% Chinese. Thai was not listed.
-- **Open datasets:** [FineWeb](https://huggingface.co/datasets/HuggingFaceFW/fineweb) has about 18.5 trillion tokens of English. [FineWeb2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) has about 544 billion words of Chinese and 25 billion of Thai.
+*Source: Common Crawl (2026) [[20]](#ref-20).*
+
+- **Web pages:** the chart shows [Common Crawl](https://commoncrawl.github.io/cc-crawl-statistics/plots/languages) [[20]](#ref-20), a public web archive that many AI models draw on.
+- **One model's training data:** [Llama 2](https://arxiv.org/abs/2307.09288) [[21]](#ref-21) was trained on 89.70% English and 0.13% Chinese. Thai was not listed. These shares are as reproduced in a later paper [[22]](#ref-22).
+- **Open datasets:** [FineWeb](https://huggingface.co/datasets/HuggingFaceFW/fineweb) [[23]](#ref-23) has about 18.5 trillion tokens of English. [FineWeb2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) [[24]](#ref-24) has about 544 billion words of Chinese and 25 billion of Thai.
 
 #### Scaling loss (illustration only)
 
-A scaling law predicts how good a model gets as it grows and sees more data. This is a [corrected fit of the Chinchilla scaling law](https://arxiv.org/html/2404.10102v2):
+A scaling law predicts how good a model gets as it grows and sees more data. This is a [corrected fit](https://arxiv.org/html/2404.10102v2) [[25]](#ref-25) of the Chinchilla scaling law [[26]](#ref-26):
 
 ```
 L  =  E       +  A / N^α           +  B / D^β
@@ -178,6 +190,8 @@ L  =  1.8172  +  482.01 / N^0.3478  +  2085.43 / D^0.3658
   <img src="charts/scaling-loss-light.svg" alt="Line chart of predicted loss falling as training tokens increase, levelling off near 2.00. Thai 2.33 at about 25 billion, Chinese 2.11 at about 544 billion, English 2.03 at about 18.5 trillion.">
 </picture>
 
+*Source: calculated with the formula from Besiroglu et al. (2024) [[25]](#ref-25), using data amounts from FineWeb [[23]](#ref-23) and FineWeb2 [[24]](#ref-24).*
+
 - **Each extra token helps less.** Ten times more data cuts the data part of the loss by about 57%, and doubling it cuts it by about 22%.
 - **More data helps Thai most.** Doubling it would lower Thai's predicted loss by about 0.07, against less than 0.01 for English.
 - **The loss gap is much smaller than the data gap.** English has hundreds of times more text than Thai, but the predicted loss differs by only about 0.3.
@@ -187,13 +201,13 @@ These are predictions, not measurements, and they are rough:
 - The formula was fitted on 5 billion to 500 billion training tokens. English is far beyond that range, and Chinese is just past it.
 - The amounts are FineWeb tokens for English but FineWeb2 words for Thai and Chinese, treated as if they were the same unit.
 - The fit comes from Chinchilla's mostly English training runs, and ignores what models carry over between languages.
-- Loss per token can't be compared directly when languages are split differently. The [ATLAS study](https://arxiv.org/html/2510.22037v2) uses a vocabulary-insensitive loss for this reason.
+- Loss per token can't be compared directly when languages are split differently. The [ATLAS study](https://arxiv.org/html/2510.22037v2) [[27]](#ref-27) uses a vocabulary-insensitive loss for this reason.
 - They say nothing about Claude, whose size and training data are not public.
 
 ## Method
 
 1. **Texts:** 17 items, each written in English, Thai and Chinese: 4 single words and 13 sentences with different grammar, such as questions, passives, comparisons and conditionals. The particle and time sentences change one small piece at a time.
-2. **Models:** six Claude models. The [docs](https://platform.claude.com/docs/en/build-with-claude/token-counting) say Claude 4.7 and later use a newer tokenizer that produces roughly 30% more tokens, depending on the content, so two older models are included for comparison.
+2. **Models:** six Claude models. The [docs](https://platform.claude.com/docs/en/build-with-claude/token-counting) [[28]](#ref-28) say Claude 4.7 and later use a newer tokenizer that produces roughly 30% more tokens, depending on the content, so two older models are included for comparison.
 3. **Counting:** each text is sent on its own to Claude's token counting endpoint, which returns the number of input tokens without generating a reply.
 4. **Removing overhead:** Each count includes about 7 or 8 tokens of message formatting, which would swamp a one-word text. For each model, the script counts a message that is only a full stop (`.` for English and Thai, `。` for Chinese), assumes it is one token, and subtracts the rest. Chinese is measured separately because the older tokenizer adds one more formatting token before Chinese text. Repeating each sentence several times and working backwards gave the same overhead for every English and Chinese sentence and for most Thai ones. Adjusted counts are still approximate.
 5. **Repeat check:** the whole run was done twice, with identical results.
@@ -211,6 +225,8 @@ Run on 27 December 2026. Totals for all 17 texts, with message overhead removed:
   <img src="charts/totals-light.svg" alt="Bar chart of total tokens. Newer tokenizer: English 137, Thai 284, Chinese 138. Older tokenizer: English 93, Thai 284, Chinese 138.">
 </picture>
 
+*Source: this project's counts in [results.csv](results.csv).*
+
 - **Thai needs about twice as many tokens as English** on current models (2.07x). Chinese needs about the same as English (1.01x). On the older tokenizer the ratios were 3.05x and 1.48x.
 - **The model only matters through its tokenizer.** All four newer models gave identical counts on every text, and so did both older ones.
 - **The newer tokenizer raised only the English counts**, by 47% on these short texts. Every Thai and Chinese text kept the same count. The gap between languages narrowed because English went up, not because Thai or Chinese went down.
@@ -223,6 +239,8 @@ Text by text, on current models:
   <img src="charts/per-text-light.svg" alt="Bar chart of tokens for each of the 17 texts in English, Thai and Chinese. Thai is highest on every text except The cat drinks milk, where all three take 9.">
 </picture>
 
+*Source: this project's counts in [results.csv](results.csv).*
+
 Every count, including the older tokenizer and the Thai and Chinese texts, is in [results.csv](results.csv). `make_charts.py` draws the charts in this section from it.
 
 ### What it means for cost
@@ -233,6 +251,8 @@ Input cost of sending the whole test set 1 million times in short requests, not 
   <source media="(prefers-color-scheme: dark)" srcset="charts/cost-dark.svg">
   <img src="charts/cost-light.svg" alt="Bar chart of input cost for English, Thai and Chinese. Fable 5.2: $1,096, $2,272, $1,104. Opus 5.6: $548, $1,136, $552. Sonnet 5.6: $274, $568, $276. Haiku 5.5: $14, $28, $14. Opus 4.6: $465, $1,420, $690. Haiku 4.5: $93, $284, $138.">
 </picture>
+
+*Source: this project's counts in [results.csv](results.csv), multiplied by Anthropic's prices [[1]](#ref-1).*
 
 On current models, Thai costs about twice as much as English for the same content, and Chinese costs about the same.
 
@@ -247,6 +267,8 @@ How many copies of the test set fit in a full context window, not counting messa
   <img src="charts/context-light.svg" alt="Bar chart of copies that fit, for English, Thai and Chinese. 1M tokens on current models: 7,299, 3,521, 7,246. 1M tokens on Opus 4.6: 10,752, 3,521, 7,246. 200K tokens on Haiku 4.5: 2,150, 704, 1,449.">
 </picture>
 
+*Source: this project's counts in [results.csv](results.csv) and Anthropic's context window sizes [[2]](#ref-2).*
+
 If these ratios hold for longer text, a conversation held entirely in Thai would reach the limit about twice as fast on current models as the same one in English. Because history is sent again each turn, it would also cost about twice as much throughout.
 
 ### Limits
@@ -255,3 +277,36 @@ If these ratios hold for longer text, a conversation held entirely in Thai would
 - The translations were written by Claude and have not been checked by native speakers.
 - Counts are approximate, because message overhead is estimated.
 - Token counts say nothing about how well a model answers in each language. Testing that would mean asking the same questions about matching documents in each language, at several lengths.
+
+## References
+
+Years are when each paper first appeared online. Where a paper was later published, the venue follows the title. Web pages were checked on 27 December 2026.
+
+1. <a id="ref-1"></a>Anthropic (2026). *Pricing*. Claude API documentation. [platform.claude.com/docs/en/about-claude/pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+2. <a id="ref-2"></a>Anthropic (2026). *Models overview*. Claude API documentation. [platform.claude.com/docs/en/models/overview](https://platform.claude.com/docs/en/models/overview)
+3. <a id="ref-3"></a>Anthropic (2026). *Context windows*. Claude API documentation. [platform.claude.com/docs/en/build-with-claude/context-windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+4. <a id="ref-4"></a>Hong, K., Troynikov, A., & Huber, J. (2025). *Context Rot: How Increasing Input Tokens Impacts LLM Performance*. Chroma technical report. [research.trychroma.com/context-rot](https://research.trychroma.com/context-rot)
+5. <a id="ref-5"></a>Wu, D., Wang, H., Yu, W., et al. (2024). *LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory*. ICLR 2025. [arxiv.org/abs/2410.10813](https://arxiv.org/abs/2410.10813)
+6. <a id="ref-6"></a>Liu, N. F., Lin, K., Hewitt, J., et al. (2023). *Lost in the Middle: How Language Models Use Long Contexts*. TACL. [arxiv.org/abs/2307.03172](https://arxiv.org/abs/2307.03172)
+7. <a id="ref-7"></a>Kim, Y., Russell, J., Karpinska, M., & Iyyer, M. (2025). *One ruler to measure them all: Benchmarking multilingual long-context language models* (OneRuler). arXiv. [arxiv.org/abs/2503.01996](https://arxiv.org/abs/2503.01996)
+8. <a id="ref-8"></a>Agrawal, A., Dang, A., Nezhad, S. B., et al. (2024). *Evaluating Multilingual Long-Context Models for Retrieval and Reasoning*. MRL 2024. [arxiv.org/abs/2409.18006](https://arxiv.org/abs/2409.18006)
+9. <a id="ref-9"></a>Anthropic (2026). *Prompting best practices*. Claude API documentation. [platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+10. <a id="ref-10"></a>Jiang, H., Wu, Q., Luo, X., et al. (2023). *LongLLMLingua: Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression*. ACL 2024. [arxiv.org/abs/2310.06839](https://arxiv.org/abs/2310.06839)
+11. <a id="ref-11"></a>Microsoft Research (2023). *LLMLingua: Innovating LLM efficiency with prompt compression*. Blog post. [www.microsoft.com/en-us/research/blog/llmlingua-innovating-llm-efficiency-with-prompt-compression](https://www.microsoft.com/en-us/research/blog/llmlingua-innovating-llm-efficiency-with-prompt-compression/)
+12. <a id="ref-12"></a>Salle, J., Bhatnagar, H., Bethge, M., et al. (2026). *Benchmarks Are Surprisingly Compaction-Friendly*. arXiv. [arxiv.org/abs/2610.31778](https://arxiv.org/abs/2610.31778)
+13. <a id="ref-13"></a>Wang, Z., Zhang, Y., Lee, D., et al. (2026). *Lost in Context Compaction: When LLM Systems Drop Side Constraints*. arXiv. [arxiv.org/abs/2608.11242](https://arxiv.org/abs/2608.11242)
+14. <a id="ref-14"></a>Chen, J., Chen, L., Chen, Y., et al. (2026). *CompAct-Bench: A Benchmark for Working-Context Compaction in Long-Horizon Agent Tasks*. arXiv. [arxiv.org/abs/2611.25673](https://arxiv.org/abs/2611.25673)
+15. <a id="ref-15"></a>Petrov, A., La Malfa, E., Torr, P. H. S., & Bibi, A. (2023). *Language Model Tokenizers Introduce Unfairness Between Languages*. NeurIPS 2023. [arxiv.org/abs/2305.15425](https://arxiv.org/abs/2305.15425)
+16. <a id="ref-16"></a>Ahia, O., Kumar, S., Gonen, H., et al. (2023). *Do All Languages Cost the Same? Tokenization in the Era of Commercial Language Models*. EMNLP 2023, 9904–9923. [aclanthology.org/2023.emnlp-main.614](https://aclanthology.org/2023.emnlp-main.614/)
+17. <a id="ref-17"></a>Lundin, J. M., Zhang, A., Karim, N., et al. (2025). *The Token Tax: Systematic Bias in Multilingual Tokenization*. AfricaNLP 2026. [arxiv.org/abs/2509.05486](https://arxiv.org/abs/2509.05486)
+18. <a id="ref-18"></a>Pipatanakul, K., Jirabovonvisut, P., Manakul, P., et al. (2023). *Typhoon: Thai Large Language Models*. arXiv. [arxiv.org/abs/2312.13951](https://arxiv.org/abs/2312.13951)
+19. <a id="ref-19"></a>Si, C., Zhang, Z., Chen, Y., et al. (2021). *Sub-Character Tokenization for Chinese Pretrained Language Models*. TACL. [arxiv.org/abs/2106.00400](https://arxiv.org/abs/2106.00400)
+20. <a id="ref-20"></a>Common Crawl (2026). *Crawl statistics: languages*, crawl CC-MAIN-2026-51. [commoncrawl.github.io/cc-crawl-statistics/plots/languages](https://commoncrawl.github.io/cc-crawl-statistics/plots/languages)
+21. <a id="ref-21"></a>Touvron, H., Martin, L., Stone, K., et al. (2023). *Llama 2: Open Foundation and Fine-Tuned Chat Models*. arXiv. [arxiv.org/abs/2307.09288](https://arxiv.org/abs/2307.09288)
+22. <a id="ref-22"></a>Kargaran, A. H., Modarressi, A., Nikeghbal, N., et al. (2024). *MEXA: Multilingual Evaluation of English-Centric LLMs via Cross-Lingual Alignment*. ACL Findings 2025. [arxiv.org/abs/2410.05873](https://arxiv.org/abs/2410.05873)
+23. <a id="ref-23"></a>Penedo, G., Kydlíček, H., Ben allal, L., et al. (2024). *The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale*. NeurIPS 2024 Datasets and Benchmarks. Amounts are from the dataset page. [huggingface.co/datasets/HuggingFaceFW/fineweb](https://huggingface.co/datasets/HuggingFaceFW/fineweb)
+24. <a id="ref-24"></a>Penedo, G., Kydlíček, H., Sabolčec, V., et al. (2025). *FineWeb2: One Pipeline to Scale Them All*. arXiv:2506.20920. Amounts are from the dataset page. [huggingface.co/datasets/HuggingFaceFW/fineweb-2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2)
+25. <a id="ref-25"></a>Besiroglu, T., Erdil, E., Barnett, M., & You, J. (2024). *Chinchilla Scaling: A replication attempt*. arXiv. [arxiv.org/abs/2404.10102](https://arxiv.org/abs/2404.10102)
+26. <a id="ref-26"></a>Hoffmann, J., Borgeaud, S., Mensch, A., et al. (2022). *Training Compute-Optimal Large Language Models* (Chinchilla). arXiv. [arxiv.org/abs/2203.15556](https://arxiv.org/abs/2203.15556)
+27. <a id="ref-27"></a>Longpre, S., Kudugunta, S., Muennighoff, N., et al. (2025). *ATLAS: Adaptive Transfer Scaling Laws for Multilingual Pretraining, Finetuning, and Decoding the Curse of Multilinguality*. ICLR 2026. [arxiv.org/abs/2510.22037](https://arxiv.org/abs/2510.22037)
+28. <a id="ref-28"></a>Anthropic (2026). *Token counting*. Claude API documentation. [platform.claude.com/docs/en/build-with-claude/token-counting](https://platform.claude.com/docs/en/build-with-claude/token-counting)
