@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title>More data lowers predicted loss, but by less each time</title><rect width="760" height="420" rx="8" fill="#ffffff"/><text x="24.0" y="34.0" fill="#191919" font-size="17" font-weight="600" text-anchor="start">More data lowers predicted loss, but by less each time</text>
+<text x="24.0" y="55.0" fill="#666666" font-size="13" font-weight="400" text-anchor="start">Illustration, not a measurement. Predicted loss for a separate 7-billion-parameter model per language.</text>
+<rect x="93.0" y="84" width="291.6" height="272" fill="#d9d9d9" opacity="0.35"/>
+<text x="238.8" y="102.0" fill="#666666" font-size="12" font-weight="400" text-anchor="middle">Data range the formula was fitted on</text>
+<path d="M64,356.0H720" stroke="#d9d9d9"/>
+<text x="54.0" y="360.0" fill="#666666" font-size="12" font-weight="400" text-anchor="end">1.9</text>
+<path d="M64,288.0H720" stroke="#d9d9d9"/>
+<text x="54.0" y="292.0" fill="#666666" font-size="12" font-weight="400" text-anchor="end">2.1</text>
+<path d="M64,220.0H720" stroke="#d9d9d9"/>
+<text x="54.0" y="224.0" fill="#666666" font-size="12" font-weight="400" text-anchor="end">2.3</text>
+<path d="M64,152.0H720" stroke="#d9d9d9"/>
+<text x="54.0" y="156.0" fill="#666666" font-size="12" font-weight="400" text-anchor="end">2.5</text>
+<path d="M64,84.0H720" stroke="#d9d9d9"/>
+<text x="54.0" y="88.0" fill="#666666" font-size="12" font-weight="400" text-anchor="end">2.7</text>
+<text x="136.9" y="376.0" fill="#666666" font-size="12" font-weight="400" text-anchor="middle">10B</text>
+<text x="282.7" y="376.0" fill="#666666" font-size="12" font-weight="400" text-anchor="middle">100B</text>
+<text x="428.4" y="376.0" fill="#666666" font-size="12" font-weight="400" text-anchor="middle">1T</text>
+<text x="574.2" y="376.0" fill="#666666" font-size="12" font-weight="400" text-anchor="middle">10T</text>
+<text x="720.0" y="376.0" fill="#666666" font-size="12" font-weight="400" text-anchor="middle">100T</text>
+<text x="392.0" y="400.0" fill="#666666" font-size="12" font-weight="400" text-anchor="middle">Training tokens (each step is 10 times more)</text>
+<path d="M64,322.4H720" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="72.0" y="339.4" fill="#666666" font-size="12" font-weight="400" text-anchor="start">Lowest possible at this model size: 2.00</text>
+<path d="M64.0,85.0L69.5,92.4L74.9,99.5L80.4,106.5L85.9,113.2L91.3,119.7L96.8,126.0L102.3,132.1L107.7,138.0L113.2,143.7L118.7,149.3L124.1,154.7L129.6,159.9L135.1,164.9L140.5,169.8L146.0,174.6L151.5,179.2L156.9,183.6L162.4,188.0L167.9,192.1L173.3,196.2L178.8,200.1L184.3,203.9L189.7,207.6L195.2,211.2L200.7,214.6L206.1,218.0L211.6,221.2L217.1,224.4L222.5,227.4L228.0,230.4L233.5,233.2L238.9,236.0L244.4,238.7L249.9,241.3L255.3,243.8L260.8,246.3L266.3,248.6L271.7,250.9L277.2,253.2L282.7,255.3L288.1,257.4L293.6,259.4L299.1,261.4L304.5,263.3L310.0,265.1L315.5,266.9L320.9,268.6L326.4,270.3L331.9,271.9L337.3,273.5L342.8,275.0L348.3,276.5L353.7,277.9L359.2,279.3L364.7,280.6L370.1,281.9L375.6,283.2L381.1,284.4L386.5,285.6L392.0,286.7L397.5,287.9L402.9,288.9L408.4,290.0L413.9,291.0L419.3,292.0L424.8,292.9L430.3,293.8L435.7,294.7L441.2,295.6L446.7,296.4L452.1,297.2L457.6,298.0L463.1,298.8L468.5,299.5L474.0,300.2L479.5,300.9L484.9,301.6L490.4,302.2L495.9,302.9L501.3,303.5L506.8,304.0L512.3,304.6L517.7,305.2L523.2,305.7L528.7,306.2L534.1,306.7L539.6,307.2L545.1,307.7L550.5,308.2L556.0,308.6L561.5,309.0L566.9,309.4L572.4,309.8L577.9,310.2L583.3,310.6L588.8,311.0L594.3,311.3L599.7,311.7L605.2,312.0L610.7,312.3L616.1,312.7L621.6,313.0L627.1,313.3L632.5,313.5L638.0,313.8L643.5,314.1L648.9,314.3L654.4,314.6L659.9,314.8L665.3,315.1L670.8,315.3L676.3,315.5L681.7,315.7L687.2,316.0L692.7,316.2L698.1,316.3L703.6,316.5L709.1,316.7L714.5,316.9L720.0,317.1" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="613.3" cy="312.5" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="623.3" y="300.5" fill="#191919" font-size="13" font-weight="600" text-anchor="start">English 2.03</text>
+<circle cx="389.8" cy="286.3" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="399.8" y="274.3" fill="#191919" font-size="13" font-weight="600" text-anchor="start">Chinese 2.11</text>
+<circle cx="194.0" cy="210.4" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="204.0" y="198.4" fill="#191919" font-size="13" font-weight="600" text-anchor="start">Thai 2.33</text></svg>

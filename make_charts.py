@@ -5,6 +5,7 @@ standard library.
 """
 
 import csv
+import math
 from collections import defaultdict
 from html import escape
 from pathlib import Path
@@ -117,6 +118,50 @@ def per_text(counts, kinds):
          top + row * len(kinds) + 14, draw)
 
 
+def predicted_loss(tokens, parameters=7e9):
+    """Corrected Chinchilla fit, https://arxiv.org/html/2404.10102v2"""
+    return 1.8172 + 482.01 / parameters ** 0.3478 + 2085.43 / tokens ** 0.3658
+
+
+def scaling_loss():
+    # FineWeb tokens for English, FineWeb2 words for Thai and Chinese.
+    data = {"English": 18.527e12, "Chinese": 543.5e9, "Thai": 24.66e9}
+    left, right, top, bottom, height = 64, 40, 84, 356, 420
+    low, high, y_low, y_high = 9.5, 14, 1.9, 2.7  # log10(tokens), loss
+
+    def px(tokens):
+        return left + (math.log10(tokens) - low) / (high - low) * (W - left - right)
+
+    def py(loss):
+        return bottom - (loss - y_low) / (y_high - y_low) * (bottom - top)
+
+    def draw(t):
+        a, b = px(5e9), px(500e9)
+        out = [f'<rect x="{a:.1f}" y="{top}" width="{b - a:.1f}" height="{bottom - top}" fill="{t["axis"]}" opacity="0.35"/>',
+               text((a + b) / 2, top + 18, "Data range the formula was fitted on", t["muted"], 12, "middle")]
+        for loss in (1.9, 2.1, 2.3, 2.5, 2.7):
+            out.append(f'<path d="M{left},{py(loss):.1f}H{W - right}" stroke="{t["axis"]}"/>')
+            out.append(text(left - 10, py(loss) + 4, f"{loss:.1f}", t["muted"], 12, "end"))
+        for tokens, label in ((1e10, "10B"), (1e11, "100B"), (1e12, "1T"), (1e13, "10T"), (1e14, "100T")):
+            out.append(text(px(tokens), bottom + 20, label, t["muted"], 12, "middle"))
+        out.append(text((left + W - right) / 2, bottom + 44, "Training tokens (each step is 10 times more)", t["muted"], 12, "middle"))
+        floor = predicted_loss(math.inf)
+        out.append(f'<path d="M{left},{py(floor):.1f}H{W - right}" stroke="{t["muted"]}" stroke-width="1.5" stroke-dasharray="6 4"/>')
+        out.append(text(left + 8, py(floor) + 17, f"Lowest possible at this model size: {floor:.2f}", t["muted"], 12))
+        points = [10 ** (low + i * (high - low) / 120) for i in range(121)]
+        curve = "L".join(f"{px(d):.1f},{py(predicted_loss(d)):.1f}" for d in points if predicted_loss(d) <= y_high)
+        out.append(f'<path d="M{curve}" fill="none" stroke="{t["ink"]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')
+        for lang, d in data.items():
+            x, y = px(d), py(predicted_loss(d))
+            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="{t[lang]}" stroke="{t["bg"]}" stroke-width="2"/>')
+            out.append(text(x + 10, y - 12, f"{lang} {predicted_loss(d):.2f}", t["ink"], weight=600))
+        return out
+
+    save("scaling-loss", "More data lowers predicted loss, but by less each time",
+         "Illustration, not a measurement. Predicted loss for a separate 7-billion-parameter model per language.",
+         height, draw)
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     kinds = {}
@@ -149,6 +194,7 @@ def main():
             "Share of pages in Common Crawl CC-MAIN-2026-51, by main language",
             [("Web pages", "", {"English": 44.19, "Thai": 0.35, "Chinese": 4.42})],
             lambda v: f"{v:.2f}%")
+    scaling_loss()
 
 
 if __name__ == "__main__":

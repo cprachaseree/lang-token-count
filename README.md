@@ -130,15 +130,38 @@ No language breakdown was found for Claude's training data. Public web data give
 
 #### Scaling loss (illustration only)
 
-Loss measures how badly a model predicts the next token, so lower is better. A [corrected fit of the Chinchilla scaling law](https://arxiv.org/html/2404.10102v2) estimates it from parameters `N` and training tokens `D`:
+A scaling law predicts how good a model gets as it grows and sees more data. This is a [corrected fit of the Chinchilla scaling law](https://arxiv.org/html/2404.10102v2):
 
 ```
-L = 1.8172 + 482.01 / N^0.3478 + 2085.43 / D^0.3658
+L  =  E       +  A / N^α           +  B / D^β
+L  =  1.8172  +  482.01 / N^0.3478  +  2085.43 / D^0.3658
 ```
 
-Putting the FineWeb amounts into it, with a separate 7-billion-parameter model for each language, gives about 2.03 for English, 2.11 for Chinese and 2.33 for Thai. English has hundreds of times more text than Thai, but the predicted loss differs by only about 0.3.
+- **`L` (loss)** is how badly the model predicts the next token, on average. Lower is better.
+- **`N` (parameters)** is the model's size: how many adjustable numbers it has. Here it is 7 billion.
+- **`D` (training tokens)** is how much text the model learns from. This is the only value that differs by language here.
+- **`E` (the floor)** is the loss that remains however large the model and data get, because language is never fully predictable.
+- **`A` and `α` (alpha)** set how much loss comes from the model being too small, and how fast that shrinks as it grows. At 7 billion parameters this adds 0.18.
+- **`B` and `β` (beta)** do the same for having too little data. This adds 0.03 for English, 0.11 for Chinese and 0.33 for Thai.
 
-These are not measurements. The calculation treats words as tokens, uses a formula fitted to Chinchilla's mostly English training runs, and ignores what models carry over between languages. Loss per token also can't be compared directly when languages are split differently. The [ATLAS study](https://arxiv.org/html/2510.22037v2) uses a vocabulary-insensitive loss for this reason. The script does not measure loss.
+`E`, `A`, `B`, `α` and `β` were found by fitting the formula to real training runs. `N` and `D` are the values you choose.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/scaling-loss-dark.svg">
+  <img src="charts/scaling-loss-light.svg" alt="Line chart of predicted loss falling as training tokens increase, levelling off near 2.00. Thai 2.33 at about 25 billion, Chinese 2.11 at about 544 billion, English 2.03 at about 18.5 trillion.">
+</picture>
+
+- **Each extra token helps less.** Ten times more data cuts the data part of the loss by about 57%, and doubling it cuts it by about 22%.
+- **More data helps Thai most.** Doubling it would lower Thai's predicted loss by about 0.07, against less than 0.01 for English.
+- **The loss gap is much smaller than the data gap.** English has hundreds of times more text than Thai, but the predicted loss differs by only about 0.3.
+
+These are predictions, not measurements, and they are rough:
+
+- The formula was fitted on 5 billion to 500 billion training tokens. English is far beyond that range, and Chinese is just past it.
+- The amounts are FineWeb tokens for English but FineWeb2 words for Thai and Chinese, treated as if they were the same unit.
+- The fit comes from Chinchilla's mostly English training runs, and ignores what models carry over between languages.
+- Loss per token can't be compared directly when languages are split differently. The [ATLAS study](https://arxiv.org/html/2510.22037v2) uses a vocabulary-insensitive loss for this reason.
+- They say nothing about Claude, whose size and training data are not public.
 
 ## Method
 
@@ -173,7 +196,7 @@ Text by text, on current models:
   <img src="charts/per-text-light.svg" alt="Bar chart of tokens for each of the 17 texts in English, Thai and Chinese. Thai is highest on every text except The cat drinks milk, where all three take 9.">
 </picture>
 
-Every count, including the older tokenizer and the Thai and Chinese texts, is in [results.csv](results.csv). The charts are drawn from it by `make_charts.py`.
+Every count, including the older tokenizer and the Thai and Chinese texts, is in [results.csv](results.csv). `make_charts.py` draws the charts in this section from it.
 
 ### What it means for cost
 
