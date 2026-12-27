@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 226" width="760" height="226" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title>Resending the history makes long chats expensive, most of all in Thai</title><rect width="760" height="226" rx="8" fill="#ffffff"/><text x="24.0" y="34.0" fill="#191919" font-size="17" font-weight="600" text-anchor="start">Resending the history makes long chats expensive, most of all in Thai</text>
+<text x="24.0" y="55.0" fill="#666666" font-size="13" font-weight="400" text-anchor="start">Calculated input cost of a 100-turn chat on Opus 5.6, without prompt caching</text>
+<text x="236.0" y="92.0" fill="#191919" font-size="13" font-weight="600" text-anchor="end">English</text>
+<text x="236.0" y="108.0" fill="#666666" font-size="12" font-weight="400" text-anchor="end">5.05M tokens sent</text>
+<path fill="#257de0" d="M250.0,84.0h198.6q4,0 4,4v12.0q0,4 -4,4h-198.6z"/>
+<text x="459.6" y="99.0" fill="#191919" font-size="13" font-weight="400" text-anchor="start">$20.20</text>
+<text x="236.0" y="138.0" fill="#191919" font-size="13" font-weight="600" text-anchor="end">Thai</text>
+<text x="236.0" y="154.0" fill="#666666" font-size="12" font-weight="400" text-anchor="end">10.47M tokens sent</text>
+<path fill="#f47230" d="M250.0,130.0h416.0q4,0 4,4v12.0q0,4 -4,4h-416.0z"/>
+<text x="677.0" y="145.0" fill="#191919" font-size="13" font-weight="400" text-anchor="start">$41.87</text>
+<text x="236.0" y="184.0" fill="#191919" font-size="13" font-weight="600" text-anchor="end">Chinese</text>
+<text x="236.0" y="200.0" fill="#666666" font-size="12" font-weight="400" text-anchor="end">5.09M tokens sent</text>
+<path fill="#00b894" d="M250.0,176.0h200.1q4,0 4,4v12.0q0,4 -4,4h-200.1z"/>
+<text x="461.1" y="191.0" fill="#191919" font-size="13" font-weight="400" text-anchor="start">$20.35</text>
+<path d="M250,76v128" stroke="#d9d9d9"/></svg>

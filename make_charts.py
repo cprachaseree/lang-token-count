@@ -16,9 +16,9 @@ OUT = Path("charts")
 W = 760
 THEMES = {
     "light": dict(bg="#ffffff", ink="#191919", muted="#666666", axis="#d9d9d9",
-                  English="#257de0", Thai="#f47230", Chinese="#00b894"),
+                  English="#257de0", Thai="#f47230", Chinese="#00b894", other="#6a4ce2"),
     "dark": dict(bg="#191919", ink="#efefef", muted="#9c9c9c", axis="#444444",
-                 English="#338ced", Thai="#e76624", Chinese="#00a888"),
+                 English="#338ced", Thai="#e76624", Chinese="#00a888", other="#9887ef"),
 }
 # Model name, ID, input price in USD per 1M tokens (December 2026)
 PRICES = [
@@ -118,6 +118,88 @@ def per_text(counts, kinds):
          top + row * len(kinds) + 14, draw)
 
 
+def simple(name, title, subtitle, rows, biggest):
+    """rows: [(label, second line, value, value text, colour name)]"""
+    left, right, top, step = 250, 90, 84, 46
+
+    def draw(t):
+        out = []
+        for i, (label, note, value, shown, colour) in enumerate(rows):
+            y = top + i * step
+            out.append(text(left - 14, y + (8 if note else 15), label, t["ink"], anchor="end", weight=600))
+            if note:
+                out.append(text(left - 14, y + 24, note, t["muted"], 12, "end"))
+            width = value / biggest * (W - left - right)
+            if width:
+                out.append(bar(left, y, width, 20, t[colour]))
+            out.append(text(left + width + 7, y + 15, shown, t["ink"]))
+        out.append(f'<path d="M{left},{top - 8}v{step * len(rows) - 10}" stroke="{t["axis"]}"/>')
+        return out
+
+    save(name, title, subtitle, top + step * len(rows) + 4, draw)
+
+
+def conversation(totals):
+    """A chat where every turn adds text worth 1,000 tokens in English."""
+    per_turn = {l: 1000 * totals[NEW][l] / totals[NEW]["English"] for l in LANGUAGES}
+    limit, last = 1_000_000, 1000
+    left, right, top, bottom, height = 64, 40, 84, 336, 400
+
+    def px(turn):
+        return left + turn / last * (W - left - right)
+
+    def py(tokens):
+        return bottom - tokens / 1_200_000 * (bottom - top)
+
+    def draw(t):
+        out = []
+        for n in range(0, 1_200_001, 200_000):
+            if n != limit:
+                out.append(f'<path d="M{left},{py(n):.1f}H{W - right}" stroke="{t["axis"]}"/>')
+            out.append(text(left - 10, py(n) + 4, "0" if n == 0 else f"{n / 1e6:g}M" if n >= 1e6 else f"{n // 1000}K", t["muted"], 12, "end"))
+        for turn in range(0, last + 1, 200):
+            out.append(text(px(turn), bottom + 20, f"{turn:,}", t["muted"], 12, "middle"))
+        out.append(text((left + W - right) / 2, bottom + 44, "Turns in the conversation", t["muted"], 12, "middle"))
+        out.append(f'<path d="M{left},{py(limit):.1f}H{W - right}" stroke="{t["muted"]}" stroke-width="1.5" stroke-dasharray="6 4"/>')
+        out.append(text(left + 8, py(limit) - 8, "Context window limit: 1M tokens", t["muted"], 12))
+        for lang in ("English", "Thai"):
+            full = min(last, int(limit / per_turn[lang]))
+            x, y = px(full), py(limit)
+            out.append(f'<path d="M{px(0):.1f},{py(0):.1f}L{x:.1f},{y:.1f}" stroke="{t[lang]}" stroke-width="2" stroke-linecap="round"/>')
+            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="{t[lang]}" stroke="{t["bg"]}" stroke-width="2"/>')
+            anchor, dx = ("end", 0) if lang == "English" else ("middle", 0)
+            out.append(text(x + dx, y - 14, f"{lang}: full at turn {full:,}", t["ink"], anchor=anchor, weight=600))
+        return out
+
+    save("conversation", "A Thai conversation fills the context window in about half the turns",
+         "Calculated from the measured ratios. Each turn adds text worth 1,000 tokens in English. Chinese is like English.",
+         height, draw)
+
+    turns = 100
+    sent = {l: per_turn[l] * turns * (turns + 1) / 2 for l in LANGUAGES}
+    cost = {l: n * 4.00 / 1e6 for l, n in sent.items()}
+    simple("conversation-cost", "Resending the history makes long chats expensive, most of all in Thai",
+           f"Calculated input cost of a {turns}-turn chat on Opus 5.6, without prompt caching",
+           [(l, f"{sent[l] / 1e6:.2f}M tokens sent", cost[l], f"${cost[l]:.2f}", l) for l in LANGUAGES],
+           max(cost.values()))
+
+
+def published_studies():
+    simple("language-gap", "The gap between languages widens as the context gets longer",
+           "Accuracy gap in points between the five languages with most and least data (OneRuler, 26 languages)",
+           [("8K tokens", "", 11, "11 points", "other"), ("128K tokens", "", 34, "34 points", "other")], 40)
+    simple("language-accuracy", "A low token count doesn't guarantee good answers",
+           "Average accuracy at finding facts in 64K and 128K token texts (OneRuler). Thai was not tested.",
+           [("Polish", "best of 26", 88, "88%", "other"), ("English", "6th", 83.9, "83.9%", "English"),
+            ("Chinese", "4th from last", 62.1, "62.1%", "Chinese")], 100)
+    simple("compression", "Summarising a chat often loses the user's rules",
+           "Results from Lost in Context Compaction (2026)",
+           [("Rules kept", "ordinary summary", 17, "17%", "other"),
+            ("Rules kept", "rules stored separately", 90, "over 90%", "other"),
+            ("Emails deleted without approval", "before summarising", 0, "0 of 100 sessions", "other"),
+            ("Emails deleted without approval", "after summarising", 30, "30 of 100 sessions", "other")], 100)
+
+
 def predicted_loss(tokens, parameters=7e9):
     """Corrected Chinchilla fit, https://arxiv.org/html/2404.10102v2"""
     return 1.8172 + 482.01 / parameters ** 0.3478 + 2085.43 / tokens ** 0.3658
@@ -195,6 +277,8 @@ def main():
             [("Web pages", "", {"English": 44.19, "Thai": 0.35, "Chinese": 4.42})],
             lambda v: f"{v:.2f}%")
     scaling_loss()
+    conversation(totals)
+    published_studies()
 
 
 if __name__ == "__main__":

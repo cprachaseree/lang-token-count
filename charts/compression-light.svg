@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 272" width="760" height="272" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title>Summarising a chat often loses the user&#x27;s rules</title><rect width="760" height="272" rx="8" fill="#ffffff"/><text x="24.0" y="34.0" fill="#191919" font-size="17" font-weight="600" text-anchor="start">Summarising a chat often loses the user&#x27;s rules</text>
+<text x="24.0" y="55.0" fill="#666666" font-size="13" font-weight="400" text-anchor="start">Results from Lost in Context Compaction (2026)</text>
+<text x="236.0" y="92.0" fill="#191919" font-size="13" font-weight="600" text-anchor="end">Rules kept</text>
+<text x="236.0" y="108.0" fill="#666666" font-size="12" font-weight="400" text-anchor="end">ordinary summary</text>
+<path fill="#6a4ce2" d="M250.0,84.0h67.4q4,0 4,4v12.0q0,4 -4,4h-67.4z"/>
+<text x="328.4" y="99.0" fill="#191919" font-size="13" font-weight="400" text-anchor="start">17%</text>
+<text x="236.0" y="138.0" fill="#191919" font-size="13" font-weight="600" text-anchor="end">Rules kept</text>
+<text x="236.0" y="154.0" fill="#666666" font-size="12" font-weight="400" text-anchor="end">rules stored separately</text>
+<path fill="#6a4ce2" d="M250.0,130.0h374.0q4,0 4,4v12.0q0,4 -4,4h-374.0z"/>
+<text x="635.0" y="145.0" fill="#191919" font-size="13" font-weight="400" text-anchor="start">over 90%</text>
+<text x="236.0" y="184.0" fill="#191919" font-size="13" font-weight="600" text-anchor="end">Emails deleted without approval</text>
+<text x="236.0" y="200.0" fill="#666666" font-size="12" font-weight="400" text-anchor="end">before summarising</text>
+<text x="257.0" y="191.0" fill="#191919" font-size="13" font-weight="400" text-anchor="start">0 of 100 sessions</text>
+<text x="236.0" y="230.0" fill="#191919" font-size="13" font-weight="600" text-anchor="end">Emails deleted without approval</text>
+<text x="236.0" y="246.0" fill="#666666" font-size="12" font-weight="400" text-anchor="end">after summarising</text>
+<path fill="#6a4ce2" d="M250.0,222.0h122.0q4,0 4,4v12.0q0,4 -4,4h-122.0z"/>
+<text x="383.0" y="237.0" fill="#191919" font-size="13" font-weight="400" text-anchor="start">30 of 100 sessions</text>
+<path d="M250,76v174" stroke="#d9d9d9"/></svg>

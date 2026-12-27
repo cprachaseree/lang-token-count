@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 226" width="760" height="226" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title>A low token count doesn&#x27;t guarantee good answers</title><rect width="760" height="226" rx="8" fill="#191919"/><text x="24.0" y="34.0" fill="#efefef" font-size="17" font-weight="600" text-anchor="start">A low token count doesn&#x27;t guarantee good answers</text>
+<text x="24.0" y="55.0" fill="#9c9c9c" font-size="13" font-weight="400" text-anchor="start">Average accuracy at finding facts in 64K and 128K token texts (OneRuler). Thai was not tested.</text>
+<text x="236.0" y="92.0" fill="#efefef" font-size="13" font-weight="600" text-anchor="end">Polish</text>
+<text x="236.0" y="108.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="end">best of 26</text>
+<path fill="#9887ef" d="M250.0,84.0h365.6q4,0 4,4v12.0q0,4 -4,4h-365.6z"/>
+<text x="626.6" y="99.0" fill="#efefef" font-size="13" font-weight="400" text-anchor="start">88%</text>
+<text x="236.0" y="138.0" fill="#efefef" font-size="13" font-weight="600" text-anchor="end">English</text>
+<text x="236.0" y="154.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="end">6th</text>
+<path fill="#338ced" d="M250.0,130.0h348.4q4,0 4,4v12.0q0,4 -4,4h-348.4z"/>
+<text x="609.4" y="145.0" fill="#efefef" font-size="13" font-weight="400" text-anchor="start">83.9%</text>
+<text x="236.0" y="184.0" fill="#efefef" font-size="13" font-weight="600" text-anchor="end">Chinese</text>
+<text x="236.0" y="200.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="end">4th from last</text>
+<path fill="#00a888" d="M250.0,176.0h256.8q4,0 4,4v12.0q0,4 -4,4h-256.8z"/>
+<text x="517.8" y="191.0" fill="#efefef" font-size="13" font-weight="400" text-anchor="start">62.1%</text>
+<path d="M250,76v128" stroke="#444444"/></svg>

@@ -65,18 +65,40 @@ Often yes, but gradually, and the token count is not the only cause. Quality ten
 
 **What more tokens do**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/conversation-dark.svg">
+  <img src="charts/conversation-light.svg" alt="Line chart. If each turn adds 1,000 tokens in English, a 1M-token window fills at turn 1,000 in English and turn 482 in Thai.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/conversation-cost-dark.svg">
+  <img src="charts/conversation-cost-light.svg" alt="Bar chart of input cost for a 100-turn chat on Opus 5.6 without caching: English $20.20, Thai $41.87, Chinese $20.35.">
+</picture>
+
+These two charts are calculated, not measured. They assume the ratios from this test hold for a whole conversation, and leave out the cost of replies. Prompt caching would lower the cost for every language.
+
 - **Accuracy gets less reliable.** A [study of 18 models](https://research.trychroma.com/context-rot) found this as input grew, even on simple tasks. Irrelevant text made it worse. In [a test of long chat histories](https://arxiv.org/abs/2410.10813), chat assistants and long-context models were about 30% less accurate at remembering information spread across many conversations.
 - **Details get missed.** Models tend to use information at the start or end of a long input better than information in the middle.
 - **Less content fits,** so older messages have to be summarised or dropped sooner, and details can be lost.
 
 **Whether this affects some languages more**
 
-- **The gap grows with length.** In a [26-language benchmark](https://arxiv.org/abs/2503.01996), the gap between languages with little and lots of training data widened from 8K to 128K tokens.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/language-gap-dark.svg">
+  <img src="charts/language-gap-light.svg" alt="Bar chart. Accuracy gap between the five languages with most and least data: 11 points at 8K tokens, 34 points at 128K tokens.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/language-accuracy-dark.svg">
+  <img src="charts/language-accuracy-light.svg" alt="Bar chart of accuracy at 64K and 128K tokens: Polish 88%, English 83.9%, Chinese 62.1%.">
+</picture>
+
+- **The gap grows with length.** In a [26-language benchmark](https://arxiv.org/abs/2503.01996), the accuracy gap between the five languages with the most data and the five with the least grew from 11 points at 8K tokens to 34 points at 128K. Data here means the size of each language's Wikipedia.
 - **Splitting words into more pieces is linked to worse results.** [Another multilingual study](https://arxiv.org/pdf/2409.18006) found that models did better on long contexts when text was split less.
 - **Token count doesn't explain everything.** The 26-language benchmark also compared languages using the same amount of information instead of the same number of tokens, and the gaps remained. Training data is a likely reason.
-- **A low token count doesn't guarantee quality.** English came 6th in that benchmark, and models did unusually badly on Chinese, often saying an answer was missing.
+- **A low token count doesn't guarantee quality.** In that benchmark, English came 6th and Chinese 4th from last, partly because models often said an answer was missing when it was there.
 
-No direct test of Thai was found. These studies were read as summaries, not in full, and may not match current Claude models.
+No direct test of Thai was found. The benchmark did not test Claude, and most of these studies were read only in part, so current Claude models may behave differently.
 
 **What helps**
 
@@ -95,6 +117,11 @@ Compressing means shortening or summarising a long context so it fits. It can he
 | [Shortening prompts by up to 20x](https://www.microsoft.com/en-us/research/blog/llmlingua-innovating-llm-efficiency-with-prompt-compression/) | About 1.5 points lower on maths problems |
 | [Summarising long agent tasks](https://arxiv.org/abs/2610.31778) | Little measurable effect on two models with 1M-token windows, but methods that discarded more cost some models up to 20 points |
 | [Keeping the user's side instructions](https://arxiv.org/abs/2608.11242), such as "do not delete any emails until I confirm" | Only 17% survived on average |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/compression-dark.svg">
+  <img src="charts/compression-light.svg" alt="Bar chart. Rules kept: 17% with an ordinary summary, over 90% when stored separately. Emails deleted without approval: 0 of 100 sessions before summarising, 30 of 100 after.">
+</picture>
 
 The first two tested older models and shorten the prompt automatically. The last two test what happens when a chat or agent summarises its own history.
 
