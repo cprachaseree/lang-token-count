@@ -1,10 +1,10 @@
-# Why low-resource languages can cost more and perform worse
+# Why lower-resource languages can cost more and perform worse
 
-A low-resource language is one with relatively little text available for training AI models. This project counts how many tokens the same text takes in English, Thai and Chinese on six Claude models, and sets the results beside published research.
+A lower-resource language is one with less text available for training AI models than a language such as English. Thai is the lower-resource example here. This project counts how many tokens the same text takes in English, Thai and Chinese on six Claude models, and sets the results beside published research.
 
 - **Cost, measured here:** on current Claude models, Thai takes about twice as many tokens as English, so the same text costs about twice as much to send. Chinese takes about the same as English.
 - **Performance, from other studies:** research on other models found that speakers of many languages pay more for worse results [[16]](#ref-16), and that the accuracy gap between languages with much and little data grows with longer text [[7]](#ref-7). This project did not test how well Claude answers in any language.
-- **Why, not settled:** having less training data is a likely reason for both, but these studies show a link, not a proven cause. Thai is the only language here with far less web text than English and Chinese, so these counts alone can't show a pattern across low-resource languages.
+- **Why, not settled:** having less training data is a likely reason for both, but these studies show a link, not a proven cause. Thai is the only language here with far less web text than English and Chinese, so these counts alone can't show a pattern across lower-resource languages.
 
 ## Context
 
