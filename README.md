@@ -2,11 +2,45 @@
 
 How many tokens does the same text take in English, Thai and Chinese, and does it depend on the Claude model? `compare_tokens.py` counts 17 matched texts (single words and different grammar structures) in three languages across six Claude models.
 
-It uses Claude's [token counting endpoint](https://platform.claude.com/docs/en/build-with-claude/token-counting), which is free, rate limited and generates no reply.
+It uses Claude's [token counting endpoint](https://platform.claude.com/docs/en/build-with-claude/token-counting), which is free, rate limited and generates no reply. Your Console account still needs a credit balance, or the API refuses the request.
 
 ## Results
 
-**Not yet run.** The script has only been tested against a fake server, so there are no real token counts here yet.
+Run on 27 December 2026. Totals for all 17 texts, with message overhead removed:
+
+| Tokenizer | Models | English | Thai | Chinese | Thai / English | Chinese / English |
+|---|---|---|---|---|---|---|
+| Newer | Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 | 137 | 284 | 138 | 2.07x | 1.01x |
+| Older | Opus 4.6, Haiku 4.5 | 93 | 284 | 138 | 3.05x | 1.48x |
+
+- **Thai needs about twice as many tokens as English** on current models. Chinese needs about the same as English.
+- **The model only matters through its tokenizer.** All four newer models gave identical counts on every text, and so did both older ones.
+- **The newer tokenizer raised only the English counts**, by 47% on these short texts. Every Thai and Chinese text kept the same count. The gap between languages narrowed because English went up, not because Thai or Chinese went down.
+- **One word is not always one token.** "water" and 水 take one token each, but น้ำ takes five.
+
+Tokens per text. Thai and Chinese counts are the same on both tokenizers:
+
+| Type | English text | English | Thai | Chinese | English (older tokenizer) |
+|---|---|---|---|---|---|
+| Common noun | water | 1 | 5 | 1 | 1 |
+| Greeting | hello | 2 | 6 | 2 | 1 |
+| Verb | eat | 2 | 3 | 2 | 1 |
+| Long word | internationalization | 4 | 12 | 3 | 2 |
+| Simple statement | The cat drinks milk. | 9 | 9 | 9 | 5 |
+| Question | Where is the train station? | 7 | 20 | 8 | 6 |
+| Command | Please close the door. | 6 | 11 | 4 | 5 |
+| Negative, past | I did not go to work yesterday. | 11 | 24 | 9 | 8 |
+| Passive | The window was broken by the boy. | 10 | 25 | 11 | 8 |
+| Comparison | This book is more expensive than that one. | 11 | 27 | 9 | 9 |
+| Conditional | If it rains tomorrow, we will stay home. | 16 | 33 | 16 | 11 |
+| Relative clause | The woman who lives next door is a doctor. | 14 | 30 | 13 | 10 |
+| Particle: statement | You like coffee. | 6 | 12 | 10 | 4 |
+| Particle: question | Do you like coffee? | 8 | 14 | 12 | 5 |
+| Time: habit | I eat rice every day. | 8 | 16 | 9 | 6 |
+| Time: past | I ate rice yesterday. | 10 | 16 | 11 | 5 |
+| Time: future | I will eat rice tomorrow. | 12 | 21 | 9 | 6 |
+
+This is a small set of short texts, so expect different ratios on longer or more specialised writing. Every count is in [results.csv](results.csv).
 
 ## Run it
 
@@ -33,8 +67,8 @@ To test your own text, edit the `TEXTS` list at the top of the script.
 
 ## How the counts work
 
-- **Overhead:** each count includes a few tokens of message formatting, which would swamp a one-word text. For each model, the script counts the message `.`, assumes the full stop is one token, and subtracts the rest. Adjusted counts are therefore approximate.
-- **Models:** the docs say Claude 4.7 and later use a newer tokenizer that produces roughly 30% more tokens. The script includes two older models to show that change in each language.
+- **Overhead:** each count includes about 7 or 8 tokens of message formatting, which would swamp a one-word text. For each model, the script counts a message that is only a full stop (`.` for English and Thai, `。` for Chinese), assumes it is one token, and subtracts the rest. Chinese is measured separately because the older tokenizer adds one more formatting token before Chinese text. Repeating each sentence several times and working backwards gave the same overhead for every English and Chinese sentence and for most Thai ones. Adjusted counts are still approximate.
+- **Models:** the docs say Claude 4.7 and later use a newer tokenizer that produces roughly 30% more tokens, depending on the content. The script includes two older models to show that change in each language.
 - **Punctuation:** the English and Chinese sentences end with punctuation. Thai normally doesn't, so the Thai sentences have slightly less to count.
 - **Translations:** they were written by Claude and have not been checked by native speakers. Corrections are welcome.
 - **Prices:** these are Anthropic's list prices from December 2026 and may change.

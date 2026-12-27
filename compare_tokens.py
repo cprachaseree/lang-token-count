@@ -46,7 +46,9 @@ MODELS = {
     "claude-haiku-4-5": ("older", 1.00),
 }
 
-PROBE = "."  # assumed to be exactly one token
+# One-token texts used to estimate message overhead. Chinese has its own because
+# the older tokenizer adds one more formatting token before Chinese text.
+PROBES = {"English": ".", "Thai": ".", "Chinese": "。"}
 
 
 def count(client, model, text):
@@ -56,9 +58,10 @@ def count(client, model, text):
 
 
 def measure(client, model):
-    """Return (overhead, {(row, language): raw tokens}) for one model."""
-    # The first call runs alone, so a bad model or login fails once, not 52 times.
-    overhead = count(client, model, PROBE) - 1
+    """Return ({language: overhead}, {(row, language): raw tokens}) for one model."""
+    # The first call runs alone, so a bad model or login fails only once.
+    probes = {p: count(client, model, p) - 1 for p in dict.fromkeys(PROBES.values())}
+    overhead = {lang: probes[p] for lang, p in PROBES.items()}
     keys = [(r, lang) for r in range(len(TEXTS)) for lang in LANGUAGES]
     texts = [TEXTS[r][2 + LANGUAGES.index(lang)] for r, lang in keys]
     with ThreadPoolExecutor(max_workers=8) as pool:
@@ -143,8 +146,8 @@ def write_csv(path, raw, overheads):
             for (r, lang), n in counts.items():
                 text = TEXTS[r][2 + LANGUAGES.index(lang)]
                 out.writerow([model, TEXTS[r][0], TEXTS[r][1], lang, text, len(text),
-                              len(text.encode("utf-8")), n, overheads[model],
-                              n - overheads[model]])
+                              len(text.encode("utf-8")), n, overheads[model][lang],
+                              n - overheads[model][lang]])
 
 
 def run(client, args):
@@ -152,7 +155,8 @@ def run(client, args):
     for model in args.models:
         try:
             overheads[model], raw[model] = measure(client, model)
-            print(f"Counted {model} (message overhead: about {overheads[model]} tokens)")
+            sizes = ", ".join(f"{lang} {n}" for lang, n in overheads[model].items())
+            print(f"Counted {model} (approximate message overhead: {sizes})")
         except anthropic.AuthenticationError:
             sys.exit("Claude rejected the credentials. Check your API key or sign in again.")
         except anthropic.RateLimitError:
@@ -168,7 +172,8 @@ def run(client, args):
         shown = raw
         print("\nShowing raw counts, including message overhead.")
     else:
-        shown = {m: {k: n - overheads[m] for k, n in c.items()} for m, c in raw.items()}
+        shown = {m: {(r, lang): n - overheads[m][lang] for (r, lang), n in c.items()}
+                 for m, c in raw.items()}
         print("\nCounts are approximate: message overhead is estimated and subtracted.")
 
     print_summary(shown)

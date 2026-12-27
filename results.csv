@@ -1,0 +1,307 @@
+﻿model,kind,type,language,text,characters,utf8_bytes,raw_tokens,overhead,adjusted_tokens
+claude-fable-5-2,word,Common noun,English,water,5,5,9,8,1
+claude-fable-5-2,word,Common noun,Thai,น้ำ,3,9,13,8,5
+claude-fable-5-2,word,Common noun,Chinese,水,1,3,9,8,1
+claude-fable-5-2,word,Greeting,English,hello,5,5,10,8,2
+claude-fable-5-2,word,Greeting,Thai,สวัสดี,6,18,14,8,6
+claude-fable-5-2,word,Greeting,Chinese,你好,2,6,10,8,2
+claude-fable-5-2,word,Verb,English,eat,3,3,10,8,2
+claude-fable-5-2,word,Verb,Thai,กิน,3,9,11,8,3
+claude-fable-5-2,word,Verb,Chinese,吃,1,3,10,8,2
+claude-fable-5-2,word,Long word,English,internationalization,20,20,12,8,4
+claude-fable-5-2,word,Long word,Thai,การทำให้เป็นสากล,16,48,20,8,12
+claude-fable-5-2,word,Long word,Chinese,国际化,3,9,11,8,3
+claude-fable-5-2,sentence,Simple statement,English,The cat drinks milk.,20,20,17,8,9
+claude-fable-5-2,sentence,Simple statement,Thai,แมวดื่มนม,9,27,17,8,9
+claude-fable-5-2,sentence,Simple statement,Chinese,猫喝牛奶。,5,15,17,8,9
+claude-fable-5-2,sentence,Question,English,Where is the train station?,27,27,15,8,7
+claude-fable-5-2,sentence,Question,Thai,สถานีรถไฟอยู่ที่ไหน,19,57,28,8,20
+claude-fable-5-2,sentence,Question,Chinese,火车站在哪里？,7,21,16,8,8
+claude-fable-5-2,sentence,Command,English,Please close the door.,22,22,14,8,6
+claude-fable-5-2,sentence,Command,Thai,กรุณาปิดประตู,13,39,19,8,11
+claude-fable-5-2,sentence,Command,Chinese,请关门。,4,12,12,8,4
+claude-fable-5-2,sentence,"Negative, past",English,I did not go to work yesterday.,31,31,19,8,11
+claude-fable-5-2,sentence,"Negative, past",Thai,เมื่อวานฉันไม่ได้ไปทำงาน,24,72,32,8,24
+claude-fable-5-2,sentence,"Negative, past",Chinese,我昨天没去上班。,8,24,17,8,9
+claude-fable-5-2,sentence,Passive,English,The window was broken by the boy.,33,33,18,8,10
+claude-fable-5-2,sentence,Passive,Thai,หน้าต่างถูกเด็กผู้ชายทำแตก,26,78,33,8,25
+claude-fable-5-2,sentence,Passive,Chinese,窗户被男孩打破了。,9,27,19,8,11
+claude-fable-5-2,sentence,Comparison,English,This book is more expensive than that one.,42,42,19,8,11
+claude-fable-5-2,sentence,Comparison,Thai,หนังสือเล่มนี้แพงกว่าเล่มนั้น,29,87,35,8,27
+claude-fable-5-2,sentence,Comparison,Chinese,这本书比那本贵。,8,24,17,8,9
+claude-fable-5-2,sentence,Conditional,English,"If it rains tomorrow, we will stay home.",40,40,24,8,16
+claude-fable-5-2,sentence,Conditional,Thai,ถ้าพรุ่งนี้ฝนตก เราจะอยู่บ้าน,29,85,41,8,33
+claude-fable-5-2,sentence,Conditional,Chinese,如果明天下雨，我们就待在家里。,15,45,24,8,16
+claude-fable-5-2,sentence,Relative clause,English,The woman who lives next door is a doctor.,42,42,22,8,14
+claude-fable-5-2,sentence,Relative clause,Thai,ผู้หญิงที่อยู่ข้างบ้านเป็นหมอ,29,87,38,8,30
+claude-fable-5-2,sentence,Relative clause,Chinese,住在隔壁的女人是医生。,11,33,21,8,13
+claude-fable-5-2,sentence,Particle: statement,English,You like coffee.,16,16,14,8,6
+claude-fable-5-2,sentence,Particle: statement,Thai,คุณชอบกาแฟ,10,30,20,8,12
+claude-fable-5-2,sentence,Particle: statement,Chinese,你喜欢咖啡。,6,18,18,8,10
+claude-fable-5-2,sentence,Particle: question,English,Do you like coffee?,19,19,16,8,8
+claude-fable-5-2,sentence,Particle: question,Thai,คุณชอบกาแฟไหม,13,39,22,8,14
+claude-fable-5-2,sentence,Particle: question,Chinese,你喜欢咖啡吗？,7,21,20,8,12
+claude-fable-5-2,sentence,Time: habit,English,I eat rice every day.,21,21,16,8,8
+claude-fable-5-2,sentence,Time: habit,Thai,ฉันกินข้าวทุกวัน,16,48,24,8,16
+claude-fable-5-2,sentence,Time: habit,Chinese,我每天吃米饭。,7,21,17,8,9
+claude-fable-5-2,sentence,Time: past,English,I ate rice yesterday.,21,21,18,8,10
+claude-fable-5-2,sentence,Time: past,Thai,เมื่อวานฉันกินข้าว,18,54,24,8,16
+claude-fable-5-2,sentence,Time: past,Chinese,我昨天吃了米饭。,8,24,19,8,11
+claude-fable-5-2,sentence,Time: future,English,I will eat rice tomorrow.,25,25,20,8,12
+claude-fable-5-2,sentence,Time: future,Thai,พรุ่งนี้ฉันจะกินข้าว,20,60,29,8,21
+claude-fable-5-2,sentence,Time: future,Chinese,我明天吃米饭。,7,21,17,8,9
+claude-opus-5-6,word,Common noun,English,water,5,5,9,8,1
+claude-opus-5-6,word,Common noun,Thai,น้ำ,3,9,13,8,5
+claude-opus-5-6,word,Common noun,Chinese,水,1,3,9,8,1
+claude-opus-5-6,word,Greeting,English,hello,5,5,10,8,2
+claude-opus-5-6,word,Greeting,Thai,สวัสดี,6,18,14,8,6
+claude-opus-5-6,word,Greeting,Chinese,你好,2,6,10,8,2
+claude-opus-5-6,word,Verb,English,eat,3,3,10,8,2
+claude-opus-5-6,word,Verb,Thai,กิน,3,9,11,8,3
+claude-opus-5-6,word,Verb,Chinese,吃,1,3,10,8,2
+claude-opus-5-6,word,Long word,English,internationalization,20,20,12,8,4
+claude-opus-5-6,word,Long word,Thai,การทำให้เป็นสากล,16,48,20,8,12
+claude-opus-5-6,word,Long word,Chinese,国际化,3,9,11,8,3
+claude-opus-5-6,sentence,Simple statement,English,The cat drinks milk.,20,20,17,8,9
+claude-opus-5-6,sentence,Simple statement,Thai,แมวดื่มนม,9,27,17,8,9
+claude-opus-5-6,sentence,Simple statement,Chinese,猫喝牛奶。,5,15,17,8,9
+claude-opus-5-6,sentence,Question,English,Where is the train station?,27,27,15,8,7
+claude-opus-5-6,sentence,Question,Thai,สถานีรถไฟอยู่ที่ไหน,19,57,28,8,20
+claude-opus-5-6,sentence,Question,Chinese,火车站在哪里？,7,21,16,8,8
+claude-opus-5-6,sentence,Command,English,Please close the door.,22,22,14,8,6
+claude-opus-5-6,sentence,Command,Thai,กรุณาปิดประตู,13,39,19,8,11
+claude-opus-5-6,sentence,Command,Chinese,请关门。,4,12,12,8,4
+claude-opus-5-6,sentence,"Negative, past",English,I did not go to work yesterday.,31,31,19,8,11
+claude-opus-5-6,sentence,"Negative, past",Thai,เมื่อวานฉันไม่ได้ไปทำงาน,24,72,32,8,24
+claude-opus-5-6,sentence,"Negative, past",Chinese,我昨天没去上班。,8,24,17,8,9
+claude-opus-5-6,sentence,Passive,English,The window was broken by the boy.,33,33,18,8,10
+claude-opus-5-6,sentence,Passive,Thai,หน้าต่างถูกเด็กผู้ชายทำแตก,26,78,33,8,25
+claude-opus-5-6,sentence,Passive,Chinese,窗户被男孩打破了。,9,27,19,8,11
+claude-opus-5-6,sentence,Comparison,English,This book is more expensive than that one.,42,42,19,8,11
+claude-opus-5-6,sentence,Comparison,Thai,หนังสือเล่มนี้แพงกว่าเล่มนั้น,29,87,35,8,27
+claude-opus-5-6,sentence,Comparison,Chinese,这本书比那本贵。,8,24,17,8,9
+claude-opus-5-6,sentence,Conditional,English,"If it rains tomorrow, we will stay home.",40,40,24,8,16
+claude-opus-5-6,sentence,Conditional,Thai,ถ้าพรุ่งนี้ฝนตก เราจะอยู่บ้าน,29,85,41,8,33
+claude-opus-5-6,sentence,Conditional,Chinese,如果明天下雨，我们就待在家里。,15,45,24,8,16
+claude-opus-5-6,sentence,Relative clause,English,The woman who lives next door is a doctor.,42,42,22,8,14
+claude-opus-5-6,sentence,Relative clause,Thai,ผู้หญิงที่อยู่ข้างบ้านเป็นหมอ,29,87,38,8,30
+claude-opus-5-6,sentence,Relative clause,Chinese,住在隔壁的女人是医生。,11,33,21,8,13
+claude-opus-5-6,sentence,Particle: statement,English,You like coffee.,16,16,14,8,6
+claude-opus-5-6,sentence,Particle: statement,Thai,คุณชอบกาแฟ,10,30,20,8,12
+claude-opus-5-6,sentence,Particle: statement,Chinese,你喜欢咖啡。,6,18,18,8,10
+claude-opus-5-6,sentence,Particle: question,English,Do you like coffee?,19,19,16,8,8
+claude-opus-5-6,sentence,Particle: question,Thai,คุณชอบกาแฟไหม,13,39,22,8,14
+claude-opus-5-6,sentence,Particle: question,Chinese,你喜欢咖啡吗？,7,21,20,8,12
+claude-opus-5-6,sentence,Time: habit,English,I eat rice every day.,21,21,16,8,8
+claude-opus-5-6,sentence,Time: habit,Thai,ฉันกินข้าวทุกวัน,16,48,24,8,16
+claude-opus-5-6,sentence,Time: habit,Chinese,我每天吃米饭。,7,21,17,8,9
+claude-opus-5-6,sentence,Time: past,English,I ate rice yesterday.,21,21,18,8,10
+claude-opus-5-6,sentence,Time: past,Thai,เมื่อวานฉันกินข้าว,18,54,24,8,16
+claude-opus-5-6,sentence,Time: past,Chinese,我昨天吃了米饭。,8,24,19,8,11
+claude-opus-5-6,sentence,Time: future,English,I will eat rice tomorrow.,25,25,20,8,12
+claude-opus-5-6,sentence,Time: future,Thai,พรุ่งนี้ฉันจะกินข้าว,20,60,29,8,21
+claude-opus-5-6,sentence,Time: future,Chinese,我明天吃米饭。,7,21,17,8,9
+claude-sonnet-5-6,word,Common noun,English,water,5,5,9,8,1
+claude-sonnet-5-6,word,Common noun,Thai,น้ำ,3,9,13,8,5
+claude-sonnet-5-6,word,Common noun,Chinese,水,1,3,9,8,1
+claude-sonnet-5-6,word,Greeting,English,hello,5,5,10,8,2
+claude-sonnet-5-6,word,Greeting,Thai,สวัสดี,6,18,14,8,6
+claude-sonnet-5-6,word,Greeting,Chinese,你好,2,6,10,8,2
+claude-sonnet-5-6,word,Verb,English,eat,3,3,10,8,2
+claude-sonnet-5-6,word,Verb,Thai,กิน,3,9,11,8,3
+claude-sonnet-5-6,word,Verb,Chinese,吃,1,3,10,8,2
+claude-sonnet-5-6,word,Long word,English,internationalization,20,20,12,8,4
+claude-sonnet-5-6,word,Long word,Thai,การทำให้เป็นสากล,16,48,20,8,12
+claude-sonnet-5-6,word,Long word,Chinese,国际化,3,9,11,8,3
+claude-sonnet-5-6,sentence,Simple statement,English,The cat drinks milk.,20,20,17,8,9
+claude-sonnet-5-6,sentence,Simple statement,Thai,แมวดื่มนม,9,27,17,8,9
+claude-sonnet-5-6,sentence,Simple statement,Chinese,猫喝牛奶。,5,15,17,8,9
+claude-sonnet-5-6,sentence,Question,English,Where is the train station?,27,27,15,8,7
+claude-sonnet-5-6,sentence,Question,Thai,สถานีรถไฟอยู่ที่ไหน,19,57,28,8,20
+claude-sonnet-5-6,sentence,Question,Chinese,火车站在哪里？,7,21,16,8,8
+claude-sonnet-5-6,sentence,Command,English,Please close the door.,22,22,14,8,6
+claude-sonnet-5-6,sentence,Command,Thai,กรุณาปิดประตู,13,39,19,8,11
+claude-sonnet-5-6,sentence,Command,Chinese,请关门。,4,12,12,8,4
+claude-sonnet-5-6,sentence,"Negative, past",English,I did not go to work yesterday.,31,31,19,8,11
+claude-sonnet-5-6,sentence,"Negative, past",Thai,เมื่อวานฉันไม่ได้ไปทำงาน,24,72,32,8,24
+claude-sonnet-5-6,sentence,"Negative, past",Chinese,我昨天没去上班。,8,24,17,8,9
+claude-sonnet-5-6,sentence,Passive,English,The window was broken by the boy.,33,33,18,8,10
+claude-sonnet-5-6,sentence,Passive,Thai,หน้าต่างถูกเด็กผู้ชายทำแตก,26,78,33,8,25
+claude-sonnet-5-6,sentence,Passive,Chinese,窗户被男孩打破了。,9,27,19,8,11
+claude-sonnet-5-6,sentence,Comparison,English,This book is more expensive than that one.,42,42,19,8,11
+claude-sonnet-5-6,sentence,Comparison,Thai,หนังสือเล่มนี้แพงกว่าเล่มนั้น,29,87,35,8,27
+claude-sonnet-5-6,sentence,Comparison,Chinese,这本书比那本贵。,8,24,17,8,9
+claude-sonnet-5-6,sentence,Conditional,English,"If it rains tomorrow, we will stay home.",40,40,24,8,16
+claude-sonnet-5-6,sentence,Conditional,Thai,ถ้าพรุ่งนี้ฝนตก เราจะอยู่บ้าน,29,85,41,8,33
+claude-sonnet-5-6,sentence,Conditional,Chinese,如果明天下雨，我们就待在家里。,15,45,24,8,16
+claude-sonnet-5-6,sentence,Relative clause,English,The woman who lives next door is a doctor.,42,42,22,8,14
+claude-sonnet-5-6,sentence,Relative clause,Thai,ผู้หญิงที่อยู่ข้างบ้านเป็นหมอ,29,87,38,8,30
+claude-sonnet-5-6,sentence,Relative clause,Chinese,住在隔壁的女人是医生。,11,33,21,8,13
+claude-sonnet-5-6,sentence,Particle: statement,English,You like coffee.,16,16,14,8,6
+claude-sonnet-5-6,sentence,Particle: statement,Thai,คุณชอบกาแฟ,10,30,20,8,12
+claude-sonnet-5-6,sentence,Particle: statement,Chinese,你喜欢咖啡。,6,18,18,8,10
+claude-sonnet-5-6,sentence,Particle: question,English,Do you like coffee?,19,19,16,8,8
+claude-sonnet-5-6,sentence,Particle: question,Thai,คุณชอบกาแฟไหม,13,39,22,8,14
+claude-sonnet-5-6,sentence,Particle: question,Chinese,你喜欢咖啡吗？,7,21,20,8,12
+claude-sonnet-5-6,sentence,Time: habit,English,I eat rice every day.,21,21,16,8,8
+claude-sonnet-5-6,sentence,Time: habit,Thai,ฉันกินข้าวทุกวัน,16,48,24,8,16
+claude-sonnet-5-6,sentence,Time: habit,Chinese,我每天吃米饭。,7,21,17,8,9
+claude-sonnet-5-6,sentence,Time: past,English,I ate rice yesterday.,21,21,18,8,10
+claude-sonnet-5-6,sentence,Time: past,Thai,เมื่อวานฉันกินข้าว,18,54,24,8,16
+claude-sonnet-5-6,sentence,Time: past,Chinese,我昨天吃了米饭。,8,24,19,8,11
+claude-sonnet-5-6,sentence,Time: future,English,I will eat rice tomorrow.,25,25,20,8,12
+claude-sonnet-5-6,sentence,Time: future,Thai,พรุ่งนี้ฉันจะกินข้าว,20,60,29,8,21
+claude-sonnet-5-6,sentence,Time: future,Chinese,我明天吃米饭。,7,21,17,8,9
+claude-haiku-5-5,word,Common noun,English,water,5,5,9,8,1
+claude-haiku-5-5,word,Common noun,Thai,น้ำ,3,9,13,8,5
+claude-haiku-5-5,word,Common noun,Chinese,水,1,3,9,8,1
+claude-haiku-5-5,word,Greeting,English,hello,5,5,10,8,2
+claude-haiku-5-5,word,Greeting,Thai,สวัสดี,6,18,14,8,6
+claude-haiku-5-5,word,Greeting,Chinese,你好,2,6,10,8,2
+claude-haiku-5-5,word,Verb,English,eat,3,3,10,8,2
+claude-haiku-5-5,word,Verb,Thai,กิน,3,9,11,8,3
+claude-haiku-5-5,word,Verb,Chinese,吃,1,3,10,8,2
+claude-haiku-5-5,word,Long word,English,internationalization,20,20,12,8,4
+claude-haiku-5-5,word,Long word,Thai,การทำให้เป็นสากล,16,48,20,8,12
+claude-haiku-5-5,word,Long word,Chinese,国际化,3,9,11,8,3
+claude-haiku-5-5,sentence,Simple statement,English,The cat drinks milk.,20,20,17,8,9
+claude-haiku-5-5,sentence,Simple statement,Thai,แมวดื่มนม,9,27,17,8,9
+claude-haiku-5-5,sentence,Simple statement,Chinese,猫喝牛奶。,5,15,17,8,9
+claude-haiku-5-5,sentence,Question,English,Where is the train station?,27,27,15,8,7
+claude-haiku-5-5,sentence,Question,Thai,สถานีรถไฟอยู่ที่ไหน,19,57,28,8,20
+claude-haiku-5-5,sentence,Question,Chinese,火车站在哪里？,7,21,16,8,8
+claude-haiku-5-5,sentence,Command,English,Please close the door.,22,22,14,8,6
+claude-haiku-5-5,sentence,Command,Thai,กรุณาปิดประตู,13,39,19,8,11
+claude-haiku-5-5,sentence,Command,Chinese,请关门。,4,12,12,8,4
+claude-haiku-5-5,sentence,"Negative, past",English,I did not go to work yesterday.,31,31,19,8,11
+claude-haiku-5-5,sentence,"Negative, past",Thai,เมื่อวานฉันไม่ได้ไปทำงาน,24,72,32,8,24
+claude-haiku-5-5,sentence,"Negative, past",Chinese,我昨天没去上班。,8,24,17,8,9
+claude-haiku-5-5,sentence,Passive,English,The window was broken by the boy.,33,33,18,8,10
+claude-haiku-5-5,sentence,Passive,Thai,หน้าต่างถูกเด็กผู้ชายทำแตก,26,78,33,8,25
+claude-haiku-5-5,sentence,Passive,Chinese,窗户被男孩打破了。,9,27,19,8,11
+claude-haiku-5-5,sentence,Comparison,English,This book is more expensive than that one.,42,42,19,8,11
+claude-haiku-5-5,sentence,Comparison,Thai,หนังสือเล่มนี้แพงกว่าเล่มนั้น,29,87,35,8,27
+claude-haiku-5-5,sentence,Comparison,Chinese,这本书比那本贵。,8,24,17,8,9
+claude-haiku-5-5,sentence,Conditional,English,"If it rains tomorrow, we will stay home.",40,40,24,8,16
+claude-haiku-5-5,sentence,Conditional,Thai,ถ้าพรุ่งนี้ฝนตก เราจะอยู่บ้าน,29,85,41,8,33
+claude-haiku-5-5,sentence,Conditional,Chinese,如果明天下雨，我们就待在家里。,15,45,24,8,16
+claude-haiku-5-5,sentence,Relative clause,English,The woman who lives next door is a doctor.,42,42,22,8,14
+claude-haiku-5-5,sentence,Relative clause,Thai,ผู้หญิงที่อยู่ข้างบ้านเป็นหมอ,29,87,38,8,30
+claude-haiku-5-5,sentence,Relative clause,Chinese,住在隔壁的女人是医生。,11,33,21,8,13
+claude-haiku-5-5,sentence,Particle: statement,English,You like coffee.,16,16,14,8,6
+claude-haiku-5-5,sentence,Particle: statement,Thai,คุณชอบกาแฟ,10,30,20,8,12
+claude-haiku-5-5,sentence,Particle: statement,Chinese,你喜欢咖啡。,6,18,18,8,10
+claude-haiku-5-5,sentence,Particle: question,English,Do you like coffee?,19,19,16,8,8
+claude-haiku-5-5,sentence,Particle: question,Thai,คุณชอบกาแฟไหม,13,39,22,8,14
+claude-haiku-5-5,sentence,Particle: question,Chinese,你喜欢咖啡吗？,7,21,20,8,12
+claude-haiku-5-5,sentence,Time: habit,English,I eat rice every day.,21,21,16,8,8
+claude-haiku-5-5,sentence,Time: habit,Thai,ฉันกินข้าวทุกวัน,16,48,24,8,16
+claude-haiku-5-5,sentence,Time: habit,Chinese,我每天吃米饭。,7,21,17,8,9
+claude-haiku-5-5,sentence,Time: past,English,I ate rice yesterday.,21,21,18,8,10
+claude-haiku-5-5,sentence,Time: past,Thai,เมื่อวานฉันกินข้าว,18,54,24,8,16
+claude-haiku-5-5,sentence,Time: past,Chinese,我昨天吃了米饭。,8,24,19,8,11
+claude-haiku-5-5,sentence,Time: future,English,I will eat rice tomorrow.,25,25,20,8,12
+claude-haiku-5-5,sentence,Time: future,Thai,พรุ่งนี้ฉันจะกินข้าว,20,60,29,8,21
+claude-haiku-5-5,sentence,Time: future,Chinese,我明天吃米饭。,7,21,17,8,9
+claude-opus-4-6,word,Common noun,English,water,5,5,8,7,1
+claude-opus-4-6,word,Common noun,Thai,น้ำ,3,9,12,7,5
+claude-opus-4-6,word,Common noun,Chinese,水,1,3,9,8,1
+claude-opus-4-6,word,Greeting,English,hello,5,5,8,7,1
+claude-opus-4-6,word,Greeting,Thai,สวัสดี,6,18,13,7,6
+claude-opus-4-6,word,Greeting,Chinese,你好,2,6,10,8,2
+claude-opus-4-6,word,Verb,English,eat,3,3,8,7,1
+claude-opus-4-6,word,Verb,Thai,กิน,3,9,10,7,3
+claude-opus-4-6,word,Verb,Chinese,吃,1,3,10,8,2
+claude-opus-4-6,word,Long word,English,internationalization,20,20,9,7,2
+claude-opus-4-6,word,Long word,Thai,การทำให้เป็นสากล,16,48,19,7,12
+claude-opus-4-6,word,Long word,Chinese,国际化,3,9,11,8,3
+claude-opus-4-6,sentence,Simple statement,English,The cat drinks milk.,20,20,12,7,5
+claude-opus-4-6,sentence,Simple statement,Thai,แมวดื่มนม,9,27,16,7,9
+claude-opus-4-6,sentence,Simple statement,Chinese,猫喝牛奶。,5,15,17,8,9
+claude-opus-4-6,sentence,Question,English,Where is the train station?,27,27,13,7,6
+claude-opus-4-6,sentence,Question,Thai,สถานีรถไฟอยู่ที่ไหน,19,57,27,7,20
+claude-opus-4-6,sentence,Question,Chinese,火车站在哪里？,7,21,16,8,8
+claude-opus-4-6,sentence,Command,English,Please close the door.,22,22,12,7,5
+claude-opus-4-6,sentence,Command,Thai,กรุณาปิดประตู,13,39,18,7,11
+claude-opus-4-6,sentence,Command,Chinese,请关门。,4,12,12,8,4
+claude-opus-4-6,sentence,"Negative, past",English,I did not go to work yesterday.,31,31,15,7,8
+claude-opus-4-6,sentence,"Negative, past",Thai,เมื่อวานฉันไม่ได้ไปทำงาน,24,72,31,7,24
+claude-opus-4-6,sentence,"Negative, past",Chinese,我昨天没去上班。,8,24,17,8,9
+claude-opus-4-6,sentence,Passive,English,The window was broken by the boy.,33,33,15,7,8
+claude-opus-4-6,sentence,Passive,Thai,หน้าต่างถูกเด็กผู้ชายทำแตก,26,78,32,7,25
+claude-opus-4-6,sentence,Passive,Chinese,窗户被男孩打破了。,9,27,19,8,11
+claude-opus-4-6,sentence,Comparison,English,This book is more expensive than that one.,42,42,16,7,9
+claude-opus-4-6,sentence,Comparison,Thai,หนังสือเล่มนี้แพงกว่าเล่มนั้น,29,87,34,7,27
+claude-opus-4-6,sentence,Comparison,Chinese,这本书比那本贵。,8,24,17,8,9
+claude-opus-4-6,sentence,Conditional,English,"If it rains tomorrow, we will stay home.",40,40,18,7,11
+claude-opus-4-6,sentence,Conditional,Thai,ถ้าพรุ่งนี้ฝนตก เราจะอยู่บ้าน,29,85,40,7,33
+claude-opus-4-6,sentence,Conditional,Chinese,如果明天下雨，我们就待在家里。,15,45,24,8,16
+claude-opus-4-6,sentence,Relative clause,English,The woman who lives next door is a doctor.,42,42,17,7,10
+claude-opus-4-6,sentence,Relative clause,Thai,ผู้หญิงที่อยู่ข้างบ้านเป็นหมอ,29,87,37,7,30
+claude-opus-4-6,sentence,Relative clause,Chinese,住在隔壁的女人是医生。,11,33,21,8,13
+claude-opus-4-6,sentence,Particle: statement,English,You like coffee.,16,16,11,7,4
+claude-opus-4-6,sentence,Particle: statement,Thai,คุณชอบกาแฟ,10,30,19,7,12
+claude-opus-4-6,sentence,Particle: statement,Chinese,你喜欢咖啡。,6,18,18,8,10
+claude-opus-4-6,sentence,Particle: question,English,Do you like coffee?,19,19,12,7,5
+claude-opus-4-6,sentence,Particle: question,Thai,คุณชอบกาแฟไหม,13,39,21,7,14
+claude-opus-4-6,sentence,Particle: question,Chinese,你喜欢咖啡吗？,7,21,20,8,12
+claude-opus-4-6,sentence,Time: habit,English,I eat rice every day.,21,21,13,7,6
+claude-opus-4-6,sentence,Time: habit,Thai,ฉันกินข้าวทุกวัน,16,48,23,7,16
+claude-opus-4-6,sentence,Time: habit,Chinese,我每天吃米饭。,7,21,17,8,9
+claude-opus-4-6,sentence,Time: past,English,I ate rice yesterday.,21,21,12,7,5
+claude-opus-4-6,sentence,Time: past,Thai,เมื่อวานฉันกินข้าว,18,54,23,7,16
+claude-opus-4-6,sentence,Time: past,Chinese,我昨天吃了米饭。,8,24,19,8,11
+claude-opus-4-6,sentence,Time: future,English,I will eat rice tomorrow.,25,25,13,7,6
+claude-opus-4-6,sentence,Time: future,Thai,พรุ่งนี้ฉันจะกินข้าว,20,60,28,7,21
+claude-opus-4-6,sentence,Time: future,Chinese,我明天吃米饭。,7,21,17,8,9
+claude-haiku-4-5,word,Common noun,English,water,5,5,8,7,1
+claude-haiku-4-5,word,Common noun,Thai,น้ำ,3,9,12,7,5
+claude-haiku-4-5,word,Common noun,Chinese,水,1,3,9,8,1
+claude-haiku-4-5,word,Greeting,English,hello,5,5,8,7,1
+claude-haiku-4-5,word,Greeting,Thai,สวัสดี,6,18,13,7,6
+claude-haiku-4-5,word,Greeting,Chinese,你好,2,6,10,8,2
+claude-haiku-4-5,word,Verb,English,eat,3,3,8,7,1
+claude-haiku-4-5,word,Verb,Thai,กิน,3,9,10,7,3
+claude-haiku-4-5,word,Verb,Chinese,吃,1,3,10,8,2
+claude-haiku-4-5,word,Long word,English,internationalization,20,20,9,7,2
+claude-haiku-4-5,word,Long word,Thai,การทำให้เป็นสากล,16,48,19,7,12
+claude-haiku-4-5,word,Long word,Chinese,国际化,3,9,11,8,3
+claude-haiku-4-5,sentence,Simple statement,English,The cat drinks milk.,20,20,12,7,5
+claude-haiku-4-5,sentence,Simple statement,Thai,แมวดื่มนม,9,27,16,7,9
+claude-haiku-4-5,sentence,Simple statement,Chinese,猫喝牛奶。,5,15,17,8,9
+claude-haiku-4-5,sentence,Question,English,Where is the train station?,27,27,13,7,6
+claude-haiku-4-5,sentence,Question,Thai,สถานีรถไฟอยู่ที่ไหน,19,57,27,7,20
+claude-haiku-4-5,sentence,Question,Chinese,火车站在哪里？,7,21,16,8,8
+claude-haiku-4-5,sentence,Command,English,Please close the door.,22,22,12,7,5
+claude-haiku-4-5,sentence,Command,Thai,กรุณาปิดประตู,13,39,18,7,11
+claude-haiku-4-5,sentence,Command,Chinese,请关门。,4,12,12,8,4
+claude-haiku-4-5,sentence,"Negative, past",English,I did not go to work yesterday.,31,31,15,7,8
+claude-haiku-4-5,sentence,"Negative, past",Thai,เมื่อวานฉันไม่ได้ไปทำงาน,24,72,31,7,24
+claude-haiku-4-5,sentence,"Negative, past",Chinese,我昨天没去上班。,8,24,17,8,9
+claude-haiku-4-5,sentence,Passive,English,The window was broken by the boy.,33,33,15,7,8
+claude-haiku-4-5,sentence,Passive,Thai,หน้าต่างถูกเด็กผู้ชายทำแตก,26,78,32,7,25
+claude-haiku-4-5,sentence,Passive,Chinese,窗户被男孩打破了。,9,27,19,8,11
+claude-haiku-4-5,sentence,Comparison,English,This book is more expensive than that one.,42,42,16,7,9
+claude-haiku-4-5,sentence,Comparison,Thai,หนังสือเล่มนี้แพงกว่าเล่มนั้น,29,87,34,7,27
+claude-haiku-4-5,sentence,Comparison,Chinese,这本书比那本贵。,8,24,17,8,9
+claude-haiku-4-5,sentence,Conditional,English,"If it rains tomorrow, we will stay home.",40,40,18,7,11
+claude-haiku-4-5,sentence,Conditional,Thai,ถ้าพรุ่งนี้ฝนตก เราจะอยู่บ้าน,29,85,40,7,33
+claude-haiku-4-5,sentence,Conditional,Chinese,如果明天下雨，我们就待在家里。,15,45,24,8,16
+claude-haiku-4-5,sentence,Relative clause,English,The woman who lives next door is a doctor.,42,42,17,7,10
+claude-haiku-4-5,sentence,Relative clause,Thai,ผู้หญิงที่อยู่ข้างบ้านเป็นหมอ,29,87,37,7,30
+claude-haiku-4-5,sentence,Relative clause,Chinese,住在隔壁的女人是医生。,11,33,21,8,13
+claude-haiku-4-5,sentence,Particle: statement,English,You like coffee.,16,16,11,7,4
+claude-haiku-4-5,sentence,Particle: statement,Thai,คุณชอบกาแฟ,10,30,19,7,12
+claude-haiku-4-5,sentence,Particle: statement,Chinese,你喜欢咖啡。,6,18,18,8,10
+claude-haiku-4-5,sentence,Particle: question,English,Do you like coffee?,19,19,12,7,5
+claude-haiku-4-5,sentence,Particle: question,Thai,คุณชอบกาแฟไหม,13,39,21,7,14
+claude-haiku-4-5,sentence,Particle: question,Chinese,你喜欢咖啡吗？,7,21,20,8,12
+claude-haiku-4-5,sentence,Time: habit,English,I eat rice every day.,21,21,13,7,6
+claude-haiku-4-5,sentence,Time: habit,Thai,ฉันกินข้าวทุกวัน,16,48,23,7,16
+claude-haiku-4-5,sentence,Time: habit,Chinese,我每天吃米饭。,7,21,17,8,9
+claude-haiku-4-5,sentence,Time: past,English,I ate rice yesterday.,21,21,12,7,5
+claude-haiku-4-5,sentence,Time: past,Thai,เมื่อวานฉันกินข้าว,18,54,23,7,16
+claude-haiku-4-5,sentence,Time: past,Chinese,我昨天吃了米饭。,8,24,19,8,11
+claude-haiku-4-5,sentence,Time: future,English,I will eat rice tomorrow.,25,25,13,7,6
+claude-haiku-4-5,sentence,Time: future,Thai,พรุ่งนี้ฉันจะกินข้าว,20,60,28,7,21
+claude-haiku-4-5,sentence,Time: future,Chinese,我明天吃米饭。,7,21,17,8,9
