@@ -59,6 +59,32 @@ The [context window](https://platform.claude.com/docs/en/build-with-claude/conte
 - **Bigger isn't always better:** accuracy and recall can fall as the context grows, even before it is full.
 - **How to manage it:** compaction frees space by summarising older messages. Prompt caching lowers the price but does not free space.
 
+### Does using more tokens lower quality?
+
+Often yes, but gradually, and the token count is not the only cause. Quality tends to fall as a context gets longer, so a language that needs more tokens can get there with less actual content. For short requests, the extra tokens probably matter little.
+
+**What more tokens do**
+
+- **Accuracy gets less reliable.** A [study of 18 models](https://research.trychroma.com/context-rot) found this as input grew, even on simple tasks. Irrelevant text made it worse.
+- **Details get missed.** Models tend to use information at the start or end of a long input better than information in the middle.
+- **Less content fits,** so older messages have to be summarised or dropped sooner, and details can be lost.
+
+**Whether this affects some languages more**
+
+- **The gap grows with length.** In a [26-language benchmark](https://arxiv.org/abs/2503.01996), the gap between languages with little and lots of training data widened from 8K to 128K tokens.
+- **Splitting words into more pieces is linked to worse results.** [Another multilingual study](https://arxiv.org/pdf/2409.18006) found that models did better on long contexts when text was split less.
+- **Token count doesn't explain everything.** The 26-language benchmark also compared languages using the same amount of information instead of the same number of tokens, and the gaps remained. Training data is a likely reason.
+- **A low token count doesn't guarantee quality.** English came 6th in that benchmark, and models did unusually badly on Chinese, often saying an answer was missing.
+
+No direct test of Thai was found. These studies were read as summaries, not in full, and may not match current Claude models.
+
+**What helps**
+
+- Send only the relevant text.
+- Put long documents first and the question at the end.
+- Start a new chat for a new topic, or summarise long ones.
+- For long material in a language that uses many tokens, work in sections and check important details.
+
 ### Earlier research
 
 Most of these studies used older, non-Claude tokenizers, so they don't predict this script's results. Some were read only as abstracts.
@@ -175,4 +201,4 @@ If these ratios hold for longer text, a conversation held entirely in Thai would
 - The test set is 17 short texts. Longer or more specialised writing may give different ratios.
 - The translations were written by Claude and have not been checked by native speakers.
 - Counts are approximate, because message overhead is estimated.
-- Token counts say nothing about how well a model answers in each language.
+- Token counts say nothing about how well a model answers in each language. Testing that would mean asking the same questions about matching documents in each language, at several lengths.
