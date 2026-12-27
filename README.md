@@ -6,7 +6,7 @@ How many tokens does the same text take in English, Thai and Chinese, and does i
 
 ## Context
 
-### Tokens and context windows
+### Tokens
 
 **Tokens** are the chunks of text a model reads and writes. A token can be a whole word, part of a word, a character, or part of a character, so one word is not always one token.
 
@@ -24,12 +24,40 @@ How many tokens does the same text take in English, Thai and Chinese, and does i
 
 These few examples illustrate the idea. They don't prove a general rule.
 
-**The [context window](https://platform.claude.com/docs/en/build-with-claude/context-windows)** is a model's working memory for a request: system prompt, tools, conversation history, files and the new reply, including its thinking. It is 1M tokens on most current Claude models.
+### What tokens cost
 
-- The API normally keeps no memory between requests, so the whole conversation is sent again each turn. Long chats cost more per turn.
-- A language that needs more tokens costs more and fits less text in the same window.
-- Accuracy and recall can fall as the context grows, even before it is full.
-- Prompt caching makes repeated text cheaper but does not free up space. Compaction does, by summarising older messages.
+The Claude API charges per token, so the price of a request depends on how many tokens the text becomes, not on how many words it has:
+
+```
+cost = input tokens x input price + output tokens x output price
+```
+
+| Model | Input, per 1M tokens | Output, per 1M tokens | Input tokens for $1 | Context window |
+|---|---|---|---|---|
+| Fable 5.2 | $8.00 | $40.00 | 125,000 | 1M |
+| Opus 5.6 | $4.00 | $20.00 | 250,000 | 1M |
+| Sonnet 5.6 | $2.00 | $10.00 | 500,000 | 1M |
+| Haiku 5.5* | $0.10 | $0.50 | 10,000,000 | 1M |
+| Opus 4.6 | $5.00 | $25.00 | 200,000 | 1M |
+| Haiku 4.5 | $1.00 | $5.00 | 1,000,000 | 200K |
+
+*\* Haiku 5.5 costs $0.50 for input and $2.50 for output when a prompt is over 100,000 tokens.*
+
+Prices are from the [pricing page](https://platform.claude.com/docs/en/about-claude/pricing) and context sizes from the [models page](https://platform.claude.com/docs/en/models/overview), both checked on 27 December 2026.
+
+- **Output costs five times as much as input** on all six models. A model's thinking is billed as output.
+- **Prompt caching** makes repeated input much cheaper. Reading from the cache costs 2.5% to 10% of the input price, depending on the model, but saving text to it costs more than normal input.
+- **Batch processing** halves both prices for work that can wait.
+
+### Context windows
+
+The [context window](https://platform.claude.com/docs/en/build-with-claude/context-windows) is a model's working memory for one request. Everything counts towards it: the system prompt, tools, conversation history, files, and the new reply, including its thinking.
+
+- **How big it is:** Anthropic estimates that 1M tokens is about 555,000 words on the newer tokenizer and about 750,000 on the older one.
+- **How it fills:** the API normally keeps no memory between requests, so the whole conversation is sent again each turn. If every turn adds 1,000 tokens, turn 10 sends about 10,000 tokens, and the ten turns together send about 55,000.
+- **What happens when it is full:** a prompt that is too long is rejected. If the window fills while the model is replying, the reply stops early.
+- **Bigger isn't always better:** accuracy and recall can fall as the context grows, even before it is full.
+- **How to manage it:** compaction frees space by summarising older messages. Prompt caching lowers the price but does not free space.
 
 ### Earlier research
 
@@ -113,9 +141,34 @@ Tokens per text. Thai and Chinese counts are the same on both tokenizers:
 
 Every count is in [results.csv](results.csv).
 
-### What it means
+### What it means for cost
 
-At the same price per token, sending this content in Thai costs about twice as much as in English on current models. It also fills the context window about twice as fast. Chinese is about level with English.
+Input cost of sending the whole test set 1 million times in short requests, not counting message overhead:
+
+| Model | English | Thai | Chinese |
+|---|---|---|---|
+| Fable 5.2 | $1,096.00 | $2,272.00 | $1,104.00 |
+| Opus 5.6 | $548.00 | $1,136.00 | $552.00 |
+| Sonnet 5.6 | $274.00 | $568.00 | $276.00 |
+| Haiku 5.5 | $13.70 | $28.40 | $13.80 |
+| Opus 4.6 | $465.00 | $1,420.00 | $690.00 |
+| Haiku 4.5 | $93.00 | $284.00 | $138.00 |
+
+On current models, Thai costs about twice as much as English for the same content, and Chinese costs about the same.
+
+Moving from Opus 4.6 to Opus 5.6 cuts the price per token by 20%. Thai and Chinese get that full saving, because their token counts didn't change. These short English texts cost about 18% more, because the extra tokens outweigh the lower price.
+
+### What it means for context
+
+How many copies of the test set fit in a full context window, not counting message overhead or a reply:
+
+| Context window | English | Thai | Chinese |
+|---|---|---|---|
+| 1M tokens, newer tokenizer | 7,299 | 3,521 | 7,246 |
+| 1M tokens, Opus 4.6 | 10,752 | 3,521 | 7,246 |
+| 200K tokens, Haiku 4.5 | 2,150 | 704 | 1,449 |
+
+If these ratios hold for longer text, a conversation held entirely in Thai would reach the limit about twice as fast on current models as the same one in English. Because history is sent again each turn, it would also cost about twice as much throughout.
 
 ### Limits
 
