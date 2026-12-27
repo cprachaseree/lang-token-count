@@ -60,7 +60,7 @@ def save(name, title, subtitle, height, draw):
         (OUT / f"{name}-{theme}.svg").write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {height}" width="{W}" '
             f'height="{height}" role="img" font-family="system-ui, -apple-system, \'Segoe UI\', '
-            f'Helvetica, Arial, sans-serif"><title>{escape(title)}</title>'
+            f'Helvetica, Arial, \'Noto Sans Thai\', \'Noto Sans CJK SC\', sans-serif"><title>{escape(title)}</title>'
             f'<rect width="{W}" height="{height}" rx="8" fill="{t["bg"]}"/>'
             + "\n".join(body) + "</svg>\n", encoding="utf-8", newline="\n")
 
@@ -200,6 +200,58 @@ def published_studies():
             ("Emails deleted without approval", "after summarising", 30, "30 of 100 sessions", "other")], 100)
 
 
+def split_picture(name, title, subtitle, rows, footer):
+    """rows: [(label, second line, language, [(piece, tokens)])]
+
+    Each piece is a box, with one numbered cell under it for every token.
+    """
+    left, top, step, cell, gap = 176, 84, 92, 38, 6
+    height = top + step * len(rows) + 20 * len(footer) + 6
+
+    def draw(t):
+        out = []
+        for i, (label, note, lang, pieces) in enumerate(rows):
+            y, x, token = top + i * step, left, 0
+            out.append(text(left - 14, y + 24, label, t["ink"], anchor="end", weight=600))
+            out.append(text(left - 14, y + 42, note, t["muted"], 12, "end"))
+            for piece, count in pieces:
+                width = max(count * cell, 14 + 11 * len(piece))
+                out.append(f'<rect x="{x:.1f}" y="{y}" width="{width:.1f}" height="36" rx="4" fill="{t[lang]}" opacity="0.18"/>')
+                out.append(text(x + width / 2, y + 25, piece, t["ink"], 19, "middle"))
+                each = (width - 2 * (count - 1)) / count
+                for j in range(count):
+                    token += 1
+                    cx = x + j * (each + 2)
+                    out.append(f'<rect x="{cx:.1f}" y="{y + 40}" width="{each:.1f}" height="6" rx="2" fill="{t[lang]}"/>')
+                    out.append(text(cx + each / 2, y + 60, str(token), t["muted"], 12, "middle"))
+                x += width + gap
+        for k, line in enumerate(footer):
+            out.append(text(24, top + step * len(rows) + 8 + 20 * k, line, t["muted"], 12))
+        return out
+
+    save(name, title, subtitle, height, draw)
+
+
+def token_splits():
+    # Worked out on 27 December 2026 from token counts. A cut is kept where the
+    # counts of the text before and after it add up to the count of the whole.
+    newer = [("You", 1), ("·like", 1), ("·c", 1), ("off", 1), ("ee", 1), (".", 1)]
+    split_picture("split-languages", "The same sentence splits very differently in each language",
+                  "“You like coffee.” on current Claude models. Each numbered bar is one token.",
+                  [("English", "6 tokens", "English", newer),
+                   ("Thai", "12 tokens", "Thai", [("คุณช", 4), ("อบก", 3), ("า", 1), ("แฟ", 4)]),
+                   ("Chinese", "10 tokens", "Chinese",
+                    [("你", 1), ("喜", 2), ("欢", 2), ("咖", 2), ("啡", 2), ("。", 1)])],
+                  ["Estimated from token counts. A dot (·) marks a space.",
+                   "Boxes with several bars hold several tokens whose exact boundaries can't be seen from counts."])
+    split_picture("split-models", "The newer tokenizer cuts “coffee” into three pieces",
+                  "The same English sentence on two Claude models. Each numbered bar is one token.",
+                  [("Opus 5.6", "newer, 6 tokens", "English", newer),
+                   ("Opus 4.6", "older, 4 tokens", "English",
+                    [("You", 1), ("·like", 1), ("·coffee", 1), (".", 1)])],
+                  ["Estimated from token counts. A dot (·) marks a space."])
+
+
 def predicted_loss(tokens, parameters=7e9):
     """Corrected Chinchilla fit, https://arxiv.org/html/2404.10102v2"""
     return 1.8172 + 482.01 / parameters ** 0.3478 + 2085.43 / tokens ** 0.3658
@@ -279,6 +331,7 @@ def main():
     scaling_loss()
     conversation(totals)
     published_studies()
+    token_splits()
 
 
 if __name__ == "__main__":

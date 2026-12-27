@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 406" width="760" height="406" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, 'Noto Sans Thai', 'Noto Sans CJK SC', sans-serif"><title>The same sentence splits very differently in each language</title><rect width="760" height="406" rx="8" fill="#191919"/><text x="24.0" y="34.0" fill="#efefef" font-size="17" font-weight="600" text-anchor="start">The same sentence splits very differently in each language</text>
+<text x="24.0" y="55.0" fill="#9c9c9c" font-size="13" font-weight="400" text-anchor="start">“You like coffee.” on current Claude models. Each numbered bar is one token.</text>
+<text x="162.0" y="108.0" fill="#efefef" font-size="13" font-weight="600" text-anchor="end">English</text>
+<text x="162.0" y="126.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="end">6 tokens</text>
+<rect x="176.0" y="84" width="47.0" height="36" rx="4" fill="#338ced" opacity="0.18"/>
+<text x="199.5" y="109.0" fill="#efefef" font-size="19" font-weight="400" text-anchor="middle">You</text>
+<rect x="176.0" y="124" width="47.0" height="6" rx="2" fill="#338ced"/>
+<text x="199.5" y="144.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">1</text>
+<rect x="229.0" y="84" width="69.0" height="36" rx="4" fill="#338ced" opacity="0.18"/>
+<text x="263.5" y="109.0" fill="#efefef" font-size="19" font-weight="400" text-anchor="middle">·like</text>
+<rect x="229.0" y="124" width="69.0" height="6" rx="2" fill="#338ced"/>
+<text x="263.5" y="144.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">2</text>
+<rect x="304.0" y="84" width="38.0" height="36" rx="4" fill="#338ced" opacity="0.18"/>
+<text x="323.0" y="109.0" fill="#efefef" font-size="19" font-weight="400" text-anchor="middle">·c</text>
+<rect x="304.0" y="124" width="38.0" height="6" rx="2" fill="#338ced"/>
+<text x="323.0" y="144.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">3</text>
+<rect x="348.0" y="84" width="47.0" height="36" rx="4" fill="#338ced" opacity="0.18"/>
+<text x="371.5" y="109.0" fill="#efefef" font-size="19" font-weight="400" text-anchor="middle">off</text>
+<rect x="348.0" y="124" width="47.0" height="6" rx="2" fill="#338ced"/>
+<text x="371.5" y="144.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">4</text>
+<rect x="401.0" y="84" width="38.0" height="36" rx="4" fill="#338ced" opacity="0.18"/>
+<text x="420.0" y="109.0" fill="#efefef" font-size="19" font-weight="400" text-anchor="middle">ee</text>
+<rect x="401.0" y="124" width="38.0" height="6" rx="2" fill="#338ced"/>
+<text x="420.0" y="144.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">5</text>
+<rect x="445.0" y="84" width="38.0" height="36" rx="4" fill="#338ced" opacity="0.18"/>
+<text x="464.0" y="109.0" fill="#efefef" font-size="19" font-weight="400" text-anchor="middle">.</text>
+<rect x="445.0" y="124" width="38.0" height="6" rx="2" fill="#338ced"/>
+<text x="464.0" y="144.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">6</text>
+<text x="162.0" y="200.0" fill="#efefef" font-size="13" font-weight="600" text-anchor="end">Thai</text>
+<text x="162.0" y="218.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="end">12 tokens</text>
+<rect x="176.0" y="176" width="152.0" height="36" rx="4" fill="#e76624" opacity="0.18"/>
+<text x="252.0" y="201.0" fill="#efefef" font-size="19" font-weight="400" text-anchor="middle">คุณช</text>
+<rect x="176.0" y="216" width="36.5" height="6" rx="2" fill="#e76624"/>
+<text x="194.2" y="236.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">1</text>
+<rect x="214.5" y="216" width="36.5" height="6" rx="2" fill="#e76624"/>
+<text x="232.8" y="236.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">2</text>
+<rect x="253.0" y="216" width="36.5" height="6" rx="2" fill="#e76624"/>
+<text x="271.2" y="236.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">3</text>
+<rect x="291.5" y="216" width="36.5" height="6" rx="2" fill="#e76624"/>
+<text x="309.8" y="236.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">4</text>
+<rect x="334.0" y="176" width="114.0" height="36" rx="4" fill="#e76624" opacity="0.18"/>
+<text x="391.0" y="201.0" fill="#efefef" font-size="19" font-weight="400" text-anchor="middle">อบก</text>
+<rect x="334.0" y="216" width="36.7" height="6" rx="2" fill="#e76624"/>
+<text x="352.3" y="236.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">5</text>
+<rect x="372.7" y="216" width="36.7" height="6" rx="2" fill="#e76624"/>
+<text x="391.0" y="236.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">6</text>
+<rect x="411.3" y="216" width="36.7" height="6" rx="2" fill="#e76624"/>
+<text x="429.7" y="236.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">7</text>
+<rect x="454.0" y="176" width="38.0" height="36" rx="4" fill="#e76624" opacity="0.18"/>
+<text x="473.0" y="201.0" fill="#efefef" font-size="19" font-weight="400" text-anchor="middle">า</text>
+<rect x="454.0" y="216" width="38.0" height="6" rx="2" fill="#e76624"/>
+<text x="473.0" y="236.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">8</text>
+<rect x="498.0" y="176" width="152.0" height="36" rx="4" fill="#e76624" opacity="0.18"/>
+<text x="574.0" y="201.0" fill="#efefef" font-size="19" font-weight="400" text-anchor="middle">แฟ</text>
+<rect x="498.0" y="216" width="36.5" height="6" rx="2" fill="#e76624"/>
+<text x="516.2" y="236.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">9</text>
+<rect x="536.5" y="216" width="36.5" height="6" rx="2" fill="#e76624"/>
+<text x="554.8" y="236.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">10</text>
+<rect x="575.0" y="216" width="36.5" height="6" rx="2" fill="#e76624"/>
+<text x="593.2" y="236.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">11</text>
+<rect x="613.5" y="216" width="36.5" height="6" rx="2" fill="#e76624"/>
+<text x="631.8" y="236.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">12</text>
+<text x="162.0" y="292.0" fill="#efefef" font-size="13" font-weight="600" text-anchor="end">Chinese</text>
+<text x="162.0" y="310.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="end">10 tokens</text>
+<rect x="176.0" y="268" width="38.0" height="36" rx="4" fill="#00a888" opacity="0.18"/>
+<text x="195.0" y="293.0" fill="#efefef" font-size="19" font-weight="400" text-anchor="middle">你</text>
+<rect x="176.0" y="308" width="38.0" height="6" rx="2" fill="#00a888"/>
+<text x="195.0" y="328.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">1</text>
+<rect x="220.0" y="268" width="76.0" height="36" rx="4" fill="#00a888" opacity="0.18"/>
+<text x="258.0" y="293.0" fill="#efefef" font-size="19" font-weight="400" text-anchor="middle">喜</text>
+<rect x="220.0" y="308" width="37.0" height="6" rx="2" fill="#00a888"/>
+<text x="238.5" y="328.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">2</text>
+<rect x="259.0" y="308" width="37.0" height="6" rx="2" fill="#00a888"/>
+<text x="277.5" y="328.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">3</text>
+<rect x="302.0" y="268" width="76.0" height="36" rx="4" fill="#00a888" opacity="0.18"/>
+<text x="340.0" y="293.0" fill="#efefef" font-size="19" font-weight="400" text-anchor="middle">欢</text>
+<rect x="302.0" y="308" width="37.0" height="6" rx="2" fill="#00a888"/>
+<text x="320.5" y="328.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">4</text>
+<rect x="341.0" y="308" width="37.0" height="6" rx="2" fill="#00a888"/>
+<text x="359.5" y="328.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">5</text>
+<rect x="384.0" y="268" width="76.0" height="36" rx="4" fill="#00a888" opacity="0.18"/>
+<text x="422.0" y="293.0" fill="#efefef" font-size="19" font-weight="400" text-anchor="middle">咖</text>
+<rect x="384.0" y="308" width="37.0" height="6" rx="2" fill="#00a888"/>
+<text x="402.5" y="328.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">6</text>
+<rect x="423.0" y="308" width="37.0" height="6" rx="2" fill="#00a888"/>
+<text x="441.5" y="328.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">7</text>
+<rect x="466.0" y="268" width="76.0" height="36" rx="4" fill="#00a888" opacity="0.18"/>
+<text x="504.0" y="293.0" fill="#efefef" font-size="19" font-weight="400" text-anchor="middle">啡</text>
+<rect x="466.0" y="308" width="37.0" height="6" rx="2" fill="#00a888"/>
+<text x="484.5" y="328.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">8</text>
+<rect x="505.0" y="308" width="37.0" height="6" rx="2" fill="#00a888"/>
+<text x="523.5" y="328.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">9</text>
+<rect x="548.0" y="268" width="38.0" height="36" rx="4" fill="#00a888" opacity="0.18"/>
+<text x="567.0" y="293.0" fill="#efefef" font-size="19" font-weight="400" text-anchor="middle">。</text>
+<rect x="548.0" y="308" width="38.0" height="6" rx="2" fill="#00a888"/>
+<text x="567.0" y="328.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">10</text>
+<text x="24.0" y="368.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="start">Estimated from token counts. A dot (·) marks a space.</text>
+<text x="24.0" y="388.0" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="start">Boxes with several bars hold several tokens whose exact boundaries can&#x27;t be seen from counts.</text></svg>

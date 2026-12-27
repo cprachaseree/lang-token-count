@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 294" width="760" height="294" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, 'Noto Sans Thai', 'Noto Sans CJK SC', sans-serif"><title>The newer tokenizer cuts “coffee” into three pieces</title><rect width="760" height="294" rx="8" fill="#ffffff"/><text x="24.0" y="34.0" fill="#191919" font-size="17" font-weight="600" text-anchor="start">The newer tokenizer cuts “coffee” into three pieces</text>
+<text x="24.0" y="55.0" fill="#666666" font-size="13" font-weight="400" text-anchor="start">The same English sentence on two Claude models. Each numbered bar is one token.</text>
+<text x="162.0" y="108.0" fill="#191919" font-size="13" font-weight="600" text-anchor="end">Opus 5.6</text>
+<text x="162.0" y="126.0" fill="#666666" font-size="12" font-weight="400" text-anchor="end">newer, 6 tokens</text>
+<rect x="176.0" y="84" width="47.0" height="36" rx="4" fill="#257de0" opacity="0.18"/>
+<text x="199.5" y="109.0" fill="#191919" font-size="19" font-weight="400" text-anchor="middle">You</text>
+<rect x="176.0" y="124" width="47.0" height="6" rx="2" fill="#257de0"/>
+<text x="199.5" y="144.0" fill="#666666" font-size="12" font-weight="400" text-anchor="middle">1</text>
+<rect x="229.0" y="84" width="69.0" height="36" rx="4" fill="#257de0" opacity="0.18"/>
+<text x="263.5" y="109.0" fill="#191919" font-size="19" font-weight="400" text-anchor="middle">·like</text>
+<rect x="229.0" y="124" width="69.0" height="6" rx="2" fill="#257de0"/>
+<text x="263.5" y="144.0" fill="#666666" font-size="12" font-weight="400" text-anchor="middle">2</text>
+<rect x="304.0" y="84" width="38.0" height="36" rx="4" fill="#257de0" opacity="0.18"/>
+<text x="323.0" y="109.0" fill="#191919" font-size="19" font-weight="400" text-anchor="middle">·c</text>
+<rect x="304.0" y="124" width="38.0" height="6" rx="2" fill="#257de0"/>
+<text x="323.0" y="144.0" fill="#666666" font-size="12" font-weight="400" text-anchor="middle">3</text>
+<rect x="348.0" y="84" width="47.0" height="36" rx="4" fill="#257de0" opacity="0.18"/>
+<text x="371.5" y="109.0" fill="#191919" font-size="19" font-weight="400" text-anchor="middle">off</text>
+<rect x="348.0" y="124" width="47.0" height="6" rx="2" fill="#257de0"/>
+<text x="371.5" y="144.0" fill="#666666" font-size="12" font-weight="400" text-anchor="middle">4</text>
+<rect x="401.0" y="84" width="38.0" height="36" rx="4" fill="#257de0" opacity="0.18"/>
+<text x="420.0" y="109.0" fill="#191919" font-size="19" font-weight="400" text-anchor="middle">ee</text>
+<rect x="401.0" y="124" width="38.0" height="6" rx="2" fill="#257de0"/>
+<text x="420.0" y="144.0" fill="#666666" font-size="12" font-weight="400" text-anchor="middle">5</text>
+<rect x="445.0" y="84" width="38.0" height="36" rx="4" fill="#257de0" opacity="0.18"/>
+<text x="464.0" y="109.0" fill="#191919" font-size="19" font-weight="400" text-anchor="middle">.</text>
+<rect x="445.0" y="124" width="38.0" height="6" rx="2" fill="#257de0"/>
+<text x="464.0" y="144.0" fill="#666666" font-size="12" font-weight="400" text-anchor="middle">6</text>
+<text x="162.0" y="200.0" fill="#191919" font-size="13" font-weight="600" text-anchor="end">Opus 4.6</text>
+<text x="162.0" y="218.0" fill="#666666" font-size="12" font-weight="400" text-anchor="end">older, 4 tokens</text>
+<rect x="176.0" y="176" width="47.0" height="36" rx="4" fill="#257de0" opacity="0.18"/>
+<text x="199.5" y="201.0" fill="#191919" font-size="19" font-weight="400" text-anchor="middle">You</text>
+<rect x="176.0" y="216" width="47.0" height="6" rx="2" fill="#257de0"/>
+<text x="199.5" y="236.0" fill="#666666" font-size="12" font-weight="400" text-anchor="middle">1</text>
+<rect x="229.0" y="176" width="69.0" height="36" rx="4" fill="#257de0" opacity="0.18"/>
+<text x="263.5" y="201.0" fill="#191919" font-size="19" font-weight="400" text-anchor="middle">·like</text>
+<rect x="229.0" y="216" width="69.0" height="6" rx="2" fill="#257de0"/>
+<text x="263.5" y="236.0" fill="#666666" font-size="12" font-weight="400" text-anchor="middle">2</text>
+<rect x="304.0" y="176" width="91.0" height="36" rx="4" fill="#257de0" opacity="0.18"/>
+<text x="349.5" y="201.0" fill="#191919" font-size="19" font-weight="400" text-anchor="middle">·coffee</text>
+<rect x="304.0" y="216" width="91.0" height="6" rx="2" fill="#257de0"/>
+<text x="349.5" y="236.0" fill="#666666" font-size="12" font-weight="400" text-anchor="middle">3</text>
+<rect x="401.0" y="176" width="38.0" height="36" rx="4" fill="#257de0" opacity="0.18"/>
+<text x="420.0" y="201.0" fill="#191919" font-size="19" font-weight="400" text-anchor="middle">.</text>
+<rect x="401.0" y="216" width="38.0" height="6" rx="2" fill="#257de0"/>
+<text x="420.0" y="236.0" fill="#666666" font-size="12" font-weight="400" text-anchor="middle">4</text>
+<text x="24.0" y="276.0" fill="#666666" font-size="12" font-weight="400" text-anchor="start">Estimated from token counts. A dot (·) marks a space.</text></svg>

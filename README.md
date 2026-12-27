@@ -12,6 +12,34 @@ How many tokens does the same text take in English, Thai and Chinese, and does i
 
 **Languages differ** because a tokenizer learns common chunks from sample text. Languages that appear often tend to get longer chunks, and so need fewer tokens. Thai has no spaces between words and uses combining vowel and tone marks. Chinese puts more meaning into each character, so it can use more tokens per character but still need few per sentence.
 
+#### Example: one sentence in three languages
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/split-languages-dark.svg">
+  <img src="charts/split-languages-light.svg" alt="You like coffee, split into tokens on current Claude models. English: You, like, c, off, ee, full stop, 6 tokens. Thai: 12 tokens in four groups that do not match its three words. Chinese: 10 tokens, one for the first character and the full stop and two for each other character.">
+</picture>
+
+*Source: estimated from this project's token counts, 27 December 2026.*
+
+- **English** mostly splits at words, but "coffee" becomes three pieces.
+- **Thai** has three words here, คุณ (you), ชอบ (like) and กาแฟ (coffee), but the splits don't follow them. Several single letters take more than one token.
+- **Chinese** takes one token for 你 (you) and two for each of the other characters, so some boundaries fall inside a character.
+
+#### Example: one sentence on two models
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/split-models-dark.svg">
+  <img src="charts/split-models-light.svg" alt="You like coffee, split into tokens. Opus 5.6: You, like, c, off, ee, full stop, 6 tokens. Opus 4.6: You, like, coffee, full stop, 4 tokens.">
+</picture>
+
+*Source: estimated from this project's token counts, 27 December 2026.*
+
+The older tokenizer keeps "coffee" whole, while the newer one splits it. The Thai and Chinese versions gave the same counts at every cut on both models.
+
+**How the boundaries were found:** Claude's API returns only the number of tokens, not where they start and end. Each sentence was cut at every position, and a cut was kept as a boundary where the counts of the two halves added up to the count of the whole. This is an estimate. The split between "off" and "ee" is the least certain, because it was inferred from how the count grew letter by letter.
+
+#### Grammar
+
 **Grammar matters too.** English often changes the verb or adds helper words, while Thai and Chinese keep the verb and use time words or particles:
 
 | | English | Thai | Chinese |
