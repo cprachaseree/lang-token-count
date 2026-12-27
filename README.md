@@ -4,6 +4,8 @@ How many tokens does the same text take in English, Thai and Chinese, and does i
 
 **On current Claude models, Thai takes about twice as many tokens as English, and Chinese takes about the same.**
 
+A separate test looks at quality: [Claude Opus 5.6 averaged 87.9% on five Thai exams](thai_exam/README.md).
+
 ## Context
 
 ### Tokens
@@ -196,9 +198,28 @@ How many copies of the test set fit in a full context window, not counting messa
 
 If these ratios hold for longer text, a conversation held entirely in Thai would reach the limit about twice as fast on current models as the same one in English. Because history is sent again each turn, it would also cost about twice as much throughout.
 
+### How well Claude does in Thai
+
+Claude Opus 5.6 also sat [ThaiExam](https://huggingface.co/datasets/typhoon-ai/thai_exam), a set of five Thai multiple-choice exams:
+
+| Exam | Claude Opus 5.6 | Claude 3.5 Sonnet (HELM, 2024) | GPT-4o (HELM, 2024) |
+|---|---|---|---|
+| O-NET (school curriculum) | 93.8% | 73.5% | 63.6% |
+| IC (investment licence) | 94.7% | 87.4% | 63.2% |
+| TGAT (general aptitude) | 90.8% | 83.1% | 75.4% |
+| TPAT-1 (medical aptitude) | 75.0% | 64.7% | 54.3% |
+| A-Level (applied subjects) | 85.0% | 66.9% | 59.8% |
+| **Average** | **87.9%** | **75.1%** | **63.3%** |
+
+- **A high token count didn't prevent good scores** on these short questions. The exams have no English version, so this doesn't show whether Thai scores are lower than English ones.
+- **Medical ethics and A-Level Thai were the weak spots,** with 39 of the 69 mistakes.
+- **The comparison is rough.** The models were tested in different ways, and the questions were public before Opus 5.6 was trained.
+
+**[Read the full ThaiExam analysis and results](thai_exam/README.md)**, including 38 model results, the method and the limits.
+
 ### Limits
 
 - The test set is 17 short texts. Longer or more specialised writing may give different ratios.
 - The translations were written by Claude and have not been checked by native speakers.
 - Counts are approximate, because message overhead is estimated.
-- Token counts say nothing about how well a model answers in each language. Testing that would mean asking the same questions about matching documents in each language, at several lengths.
+- Token counts say nothing about how well a model answers in each language. The [ThaiExam test](thai_exam/README.md) covers Thai only. Comparing languages would mean asking the same questions about matching documents in each language, at several lengths.
