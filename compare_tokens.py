@@ -199,7 +199,7 @@ def main():
     client = anthropic.Anthropic()
     if not (client.api_key or client.auth_token or getattr(client, "credentials", None)):
         sys.exit("No Claude credentials found. Run `ant auth login` or set "
-                 "ANTHROPIC_API_KEY, then try again. See README.md.")
+                 "ANTHROPIC_API_KEY, then try again.")
     run(client, args)
 
 
