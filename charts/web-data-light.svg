@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 182" width="760" height="182" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title>English has about 128 times more web pages than Thai</title><rect width="760" height="182" rx="8" fill="#ffffff"/><text x="24.0" y="34.0" fill="#191919" font-size="17" font-weight="600" text-anchor="start">English has about 128 times more web pages than Thai</text>
+<text x="24.0" y="55.0" fill="#666666" font-size="13" font-weight="400" text-anchor="start">Share of pages in Common Crawl CC-MAIN-2026-51, by main language</text>
+<rect x="24" y="72" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="42.0" y="82.0" fill="#191919" font-size="13" font-weight="400" text-anchor="start">English</text>
+<rect x="114" y="72" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="132.0" y="82.0" fill="#191919" font-size="13" font-weight="400" text-anchor="start">Thai</text>
+<rect x="204" y="72" width="12" height="12" rx="3" fill="#00b894"/>
+<text x="222.0" y="82.0" fill="#191919" font-size="13" font-weight="400" text-anchor="start">Chinese</text>
+<text x="162.0" y="135.0" fill="#191919" font-size="13" font-weight="600" text-anchor="end">Web pages</text>
+<path fill="#257de0" d="M176.0,104.0h490.0q4,0 4,4v8.0q0,4 -4,4h-490.0z"/>
+<text x="677.0" y="116.5" fill="#191919" font-size="13" font-weight="400" text-anchor="start">44.19%</text>
+<path fill="#f47230" d="M176.0,122.0h2.0q1.9563249603982804,0 1.9563249603982804,1.9563249603982804v12.1q0,1.9563249603982804 -1.9563249603982804,1.9563249603982804h-2.0z"/>
+<text x="186.9" y="134.5" fill="#191919" font-size="13" font-weight="400" text-anchor="start">0.35%</text>
+<path fill="#00b894" d="M176.0,140.0h45.4q4,0 4,4v8.0q0,4 -4,4h-45.4z"/>
+<text x="232.4" y="152.5" fill="#191919" font-size="13" font-weight="400" text-anchor="start">4.42%</text>
+<path d="M176,99v62" stroke="#d9d9d9"/></svg>

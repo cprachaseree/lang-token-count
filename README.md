@@ -119,11 +119,14 @@ Most of these studies used older, non-Claude tokenizers, so they don't predict t
 
 No language breakdown was found for Claude's training data. Public web data gives a rough idea of how much text exists:
 
-| Source | English | Chinese | Thai |
-|---|---|---|---|
-| [Common Crawl](https://commoncrawl.github.io/cc-crawl-statistics/plots/languages) CC-MAIN-2026-51, share of pages | 44.19% | 4.42% | 0.35% |
-| [Llama 2 training data](https://arxiv.org/pdf/2410.05873) | 89.70% | 0.13% | not listed |
-| [FineWeb](https://huggingface.co/datasets/HuggingFaceFW/fineweb) (English) and [FineWeb2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) | ~18.5T tokens | ~544B words | ~25B words |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/web-data-dark.svg">
+  <img src="charts/web-data-light.svg" alt="Bar chart. Share of Common Crawl web pages: English 44.19%, Chinese 4.42%, Thai 0.35%.">
+</picture>
+
+- **Web pages:** the chart shows [Common Crawl](https://commoncrawl.github.io/cc-crawl-statistics/plots/languages), a public web archive that many AI models draw on.
+- **One model's training data:** [Llama 2](https://arxiv.org/pdf/2410.05873) was trained on 89.70% English and 0.13% Chinese. Thai was not listed.
+- **Open datasets:** [FineWeb](https://huggingface.co/datasets/HuggingFaceFW/fineweb) has about 18.5 trillion tokens of English. [FineWeb2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) has about 544 billion words of Chinese and 25 billion of Thai.
 
 #### Scaling loss (illustration only)
 
@@ -153,52 +156,33 @@ To reproduce the results, install `requirements.txt`, set up Claude API credenti
 
 Run on 27 December 2026. Totals for all 17 texts, with message overhead removed:
 
-| Tokenizer | Models | English | Thai | Chinese | Thai / English | Chinese / English |
-|---|---|---|---|---|---|---|
-| Newer | Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 | 137 | 284 | 138 | 2.07x | 1.01x |
-| Older | Opus 4.6, Haiku 4.5 | 93 | 284 | 138 | 3.05x | 1.48x |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/totals-dark.svg">
+  <img src="charts/totals-light.svg" alt="Bar chart of total tokens. Newer tokenizer: English 137, Thai 284, Chinese 138. Older tokenizer: English 93, Thai 284, Chinese 138.">
+</picture>
 
-- **Thai needs about twice as many tokens as English** on current models. Chinese needs about the same as English.
+- **Thai needs about twice as many tokens as English** on current models (2.07x). Chinese needs about the same as English (1.01x). On the older tokenizer the ratios were 3.05x and 1.48x.
 - **The model only matters through its tokenizer.** All four newer models gave identical counts on every text, and so did both older ones.
 - **The newer tokenizer raised only the English counts**, by 47% on these short texts. Every Thai and Chinese text kept the same count. The gap between languages narrowed because English went up, not because Thai or Chinese went down.
 - **One word is not always one token.** "water" and 水 take one token each, but น้ำ takes five.
 
-Tokens per text. Thai and Chinese counts are the same on both tokenizers:
+Text by text, on current models:
 
-| Type | English text | English | Thai | Chinese | English (older tokenizer) |
-|---|---|---|---|---|---|
-| Common noun | water | 1 | 5 | 1 | 1 |
-| Greeting | hello | 2 | 6 | 2 | 1 |
-| Verb | eat | 2 | 3 | 2 | 1 |
-| Long word | internationalization | 4 | 12 | 3 | 2 |
-| Simple statement | The cat drinks milk. | 9 | 9 | 9 | 5 |
-| Question | Where is the train station? | 7 | 20 | 8 | 6 |
-| Command | Please close the door. | 6 | 11 | 4 | 5 |
-| Negative, past | I did not go to work yesterday. | 11 | 24 | 9 | 8 |
-| Passive | The window was broken by the boy. | 10 | 25 | 11 | 8 |
-| Comparison | This book is more expensive than that one. | 11 | 27 | 9 | 9 |
-| Conditional | If it rains tomorrow, we will stay home. | 16 | 33 | 16 | 11 |
-| Relative clause | The woman who lives next door is a doctor. | 14 | 30 | 13 | 10 |
-| Particle: statement | You like coffee. | 6 | 12 | 10 | 4 |
-| Particle: question | Do you like coffee? | 8 | 14 | 12 | 5 |
-| Time: habit | I eat rice every day. | 8 | 16 | 9 | 6 |
-| Time: past | I ate rice yesterday. | 10 | 16 | 11 | 5 |
-| Time: future | I will eat rice tomorrow. | 12 | 21 | 9 | 6 |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/per-text-dark.svg">
+  <img src="charts/per-text-light.svg" alt="Bar chart of tokens for each of the 17 texts in English, Thai and Chinese. Thai is highest on every text except The cat drinks milk, where all three take 9.">
+</picture>
 
-Every count is in [results.csv](results.csv).
+Every count, including the older tokenizer and the Thai and Chinese texts, is in [results.csv](results.csv). The charts are drawn from it by `make_charts.py`.
 
 ### What it means for cost
 
 Input cost of sending the whole test set 1 million times in short requests, not counting message overhead:
 
-| Model | English | Thai | Chinese |
-|---|---|---|---|
-| Fable 5.2 | $1,096.00 | $2,272.00 | $1,104.00 |
-| Opus 5.6 | $548.00 | $1,136.00 | $552.00 |
-| Sonnet 5.6 | $274.00 | $568.00 | $276.00 |
-| Haiku 5.5 | $13.70 | $28.40 | $13.80 |
-| Opus 4.6 | $465.00 | $1,420.00 | $690.00 |
-| Haiku 4.5 | $93.00 | $284.00 | $138.00 |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/cost-dark.svg">
+  <img src="charts/cost-light.svg" alt="Bar chart of input cost for English, Thai and Chinese. Fable 5.2: $1,096, $2,272, $1,104. Opus 5.6: $548, $1,136, $552. Sonnet 5.6: $274, $568, $276. Haiku 5.5: $14, $28, $14. Opus 4.6: $465, $1,420, $690. Haiku 4.5: $93, $284, $138.">
+</picture>
 
 On current models, Thai costs about twice as much as English for the same content, and Chinese costs about the same.
 
@@ -208,11 +192,10 @@ Moving from Opus 4.6 to Opus 5.6 cuts the price per token by 20%. Thai and Chine
 
 How many copies of the test set fit in a full context window, not counting message overhead or a reply:
 
-| Context window | English | Thai | Chinese |
-|---|---|---|---|
-| 1M tokens, newer tokenizer | 7,299 | 3,521 | 7,246 |
-| 1M tokens, Opus 4.6 | 10,752 | 3,521 | 7,246 |
-| 200K tokens, Haiku 4.5 | 2,150 | 704 | 1,449 |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/context-dark.svg">
+  <img src="charts/context-light.svg" alt="Bar chart of copies that fit, for English, Thai and Chinese. 1M tokens on current models: 7,299, 3,521, 7,246. 1M tokens on Opus 4.6: 10,752, 3,521, 7,246. 200K tokens on Haiku 4.5: 2,150, 704, 1,449.">
+</picture>
 
 If these ratios hold for longer text, a conversation held entirely in Thai would reach the limit about twice as fast on current models as the same one in English. Because history is sent again each turn, it would also cost about twice as much throughout.
 
