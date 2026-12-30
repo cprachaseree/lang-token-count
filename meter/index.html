@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Language Cost Meter</title>
+<meta name="claude:search" content="An interactive meter that compares how many tokens the same text takes in English, Thai and Chinese on Claude models. Pick a text and a model to see it split into coloured token blocks, then drag a slider to see how much of the context window a long document fills and what it costs. Also a tokenizer comparison, token calculator or language tax demo. Navy header, white page, blue, orange and green bars.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1621);--ink:light-dark(#191919,#eef1f5);--soft:light-dark(#555e6b,#a7b1bf);--line:light-dark(#d5dbe3,#334052);
+--navy:light-dark(#0e3d7e,#0a2a57);--track:light-dark(#e9edf2,#212c3b);--warn:light-dark(#b3261e,#ff9d94);
+--c0:light-dark(#257de0,#4d9bf0);--c1:light-dark(#f47230,#f07b3d);--c2:light-dark(#00a884,#1fbd9c);
+--t0:light-dark(#d5e6fb,#1c3a5e);--t1:light-dark(#fde0d1,#5a301b);--t2:light-dark(#cdf0e8,#13473d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans","IBM Plex Sans Thai","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}.band>*{max-width:1160px;margin-inline:auto}
+header{background:var(--navy);color:#fff}header p{color:#d6e6fb;max-width:62ch}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;margin-block:0 8px}h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin-block:0 8px;text-wrap:balance}h3{font-size:18px;margin:0 0 12px}
+p{margin-block:0 14px}.soft{color:var(--soft)}small,.small{font-size:14px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+select,textarea,button{font:inherit;font-size:16px;font-weight:400;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;width:100%}
+button{cursor:pointer;font-weight:600;width:auto}button.main{background:var(--navy);color:#fff;border-color:transparent}
+:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+.pick{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:20px}.step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}.step button{padding:0}
+.lang{display:grid;grid-template-columns:110px minmax(0,1fr) 110px 150px;gap:20px;align-items:center;padding-block:18px;border-top:1px solid var(--line)}
+.lang>b{font-size:18px}.lang .n{font-size:40px;font-weight:700;line-height:1}.lang .n small{display:block;font-weight:400;color:var(--soft);line-height:1.4;margin-top:4px}
+.lang .usd{font-size:22px;font-weight:600;line-height:1.1}.lang .usd small{display:block;font-weight:400;color:var(--soft);margin-top:4px;line-height:1.3}
+.toks{display:flex;flex-wrap:wrap;gap:8px 4px}.tok{display:grid;gap:4px;max-width:100%}.tok span{border-radius:5px;padding:5px 9px;font-size:20px;line-height:1.5;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}
+.tok i{display:flex;gap:2px}.tok i u{flex:1 0 9px;height:6px;border-radius:2px}
+.l0 .tok span{background:var(--t0)}.l1 .tok span{background:var(--t1)}.l2 .tok span{background:var(--t2)}.l0 u,.l0 .fill{background:var(--c0)}.l1 u,.l1 .fill{background:var(--c1)}.l2 u,.l2 .fill{background:var(--c2)}
+.long{border-top:1px solid var(--line)}input[type=range]{width:100%;height:44px;accent-color:var(--c0);margin:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-top:20px}
+.row{margin-bottom:16px}.row p{display:flex;justify-content:space-between;gap:12px;margin:0 0 4px;align-items:baseline}.row p b:last-child{font-size:20px;text-align:right}
+.bar{height:22px;background:var(--track);border-radius:4px;overflow:hidden}.fill{height:100%;border-radius:4px;transition:width .15s}.row small{color:var(--soft);display:block;margin-top:3px}.over,.row small.over{color:var(--warn);font-weight:600}
+.own{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:14px}textarea{min-height:110px;resize:vertical}
+footer{background:light-dark(#f1f4f8,#151e2b)}footer .two{margin-top:0}footer a{color:light-dark(#1757ac,#8fc1ff)}footer ul{margin:0;padding-left:20px}footer li{margin-bottom:8px}code{font-size:.92em;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:820px){.lang{grid-template-columns:minmax(0,1fr) auto auto;gap:10px 20px}.lang .toks{grid-column:1/-1;grid-row:2}.lang .n{font-size:30px;text-align:right}.lang .usd{text-align:right;font-size:18px}.two{gap:28px;grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pick,.own{grid-template-columns:minmax(0,1fr)}.tok span{font-size:18px;padding:4px 7px}.lang{gap:10px 14px}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style></head><body>
+<header class="band">
+  <h1>Language Cost Meter</h1>
+  <p>AI models read text in small pieces called tokens, and the API charges for each one. See what the same text takes in three languages.</p>
+  <div class="pick">
+    <label for="text">Text<span class="step"><button id="prev" aria-label="Previous text">‹</button><select id="text"></select><button id="next" aria-label="Next text">›</button></span></label>
+    <label for="model">Claude model<select id="model"></select></label>
+  </div>
+</header>
+<main>
+<section class="band">
+  <h2 id="find" aria-live="polite"></h2>
+  <p class="soft" id="how">Each coloured bar is one token. A box with several bars holds tokens whose exact edges can't be seen.</p>
+  <div id="langs"></div>
+</section>
+<section class="band long">
+  <h2 id="find2" aria-live="polite"></h2>
+  <label for="len"><span>Document length: <span id="lenout"></span></span><input type="range" id="len" min="0" max="100" value="60"></label>
+  <div class="two">
+    <div><h3 id="wh"></h3><div id="win"></div></div>
+    <div><h3 id="ch"></h3><div id="cost"></div></div>
+  </div>
+  <p class="soft small">This part is calculated, not measured. It assumes a long document keeps the average ratio of the 17 short texts. Costs are for input only, without caching or the model's reply.</p>
+</section>
+<section class="band long">
+  <h2>Try your own text</h2>
+  <div id="live" hidden>
+    <p class="soft">Paste the same text in each language. Counts come straight from Claude's counting endpoint and are free. Leave a box empty to skip it.</p>
+    <div class="own">
+      <label for="o0">English<textarea id="o0" maxlength="20000"></textarea></label>
+      <label for="o1">Thai<textarea id="o1" lang="th" maxlength="20000"></textarea></label>
+      <label for="o2">Chinese<textarea id="o2" lang="zh" maxlength="20000"></textarea></label>
+    </div>
+    <button class="main" id="go">Count tokens</button> <span id="msg" role="status"></span>
+  </div>
+  <p id="static">This copy shows saved counts only. To count your own text, get the project from GitHub, run <code>python meter/server.py</code> and open <code>http://localhost:8765</code>. It needs a Claude Console sign-in. Counting is free.</p>
+</section>
+</main>
+<footer class="band"><div class="two">
+  <div><h3>How it works</h3><ul>
+    <li>Token counts come from Claude's own counting endpoint, with the message formatting taken out.</li>
+    <li>The API returns only a total, so the splits are estimates. A cut is kept where the two halves' counts add up to the whole.</li>
+    <li>Prices and window sizes are Anthropic's, checked on 30 December 2026.</li></ul></div>
+  <div><h3>What it doesn't show</h3><ul>
+    <li>How well a model answers in each language.</li>
+    <li>Other companies' models, or languages beyond these three.</li>
+    <li>A typical ratio for all writing. The 17 texts are short, and native speakers haven't checked the translations.</li></ul>
+    <p><a href="https://github.com/cprachaseree/lang-token-count">Code, data and references on GitHub</a></p></div>
+</div></footer>
+<script src="data.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), L = ['English', 'Thai', 'Chinese'];
+// name, tokenizer, $ per 1M input tokens, context window, [prompt length above which the higher price applies, that price]
+const M = [['Opus 5.6','newer',4,1e6],['Fable 5.2','newer',8,1e6],['Sonnet 5.6','newer',2,1e6],['Haiku 5.5','newer',.1,1e6,[1e5,.5]],['Opus 4.6','older',5,1e6],['Haiku 4.5','older',1,2e5]];
+const esc = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const sum = p => p.reduce((a, [, n]) => a + n, 0), num = n => Math.round(n).toLocaleString('en-US');
+const usd = v => '$' + (v >= 1 || v === 0 ? v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : v >= .01 ? v.toFixed(3) : v.toFixed(4));
+const times = r => r.toFixed(r < 9.95 && Math.abs(r - Math.round(r)) > .04 ? 1 : 0) + ' times';
+const full = r => DATA.newer[r][0].map(p => p[0]).join('');
+let own = null; // {texts, newer, older} once the visitor has counted their own text
+const totals = {};
+for (const g of ['newer', 'older']) totals[g] = L.map((_, l) => DATA[g].reduce((a, r) => a + sum(r[l]), 0));
+
+const group = k => DATA.texts.map((t, i) => t[0] === k ? `<option value="${i}">${esc(full(i))}</option>` : '').join('');
+$('text').innerHTML = `<optgroup label="Words">${group('word')}</optgroup><optgroup label="Sentences">${group('sentence')}</optgroup>`;
+$('model').innerHTML = M.map((m, i) => `<option value="${i}">${m[0]}${m[1] === 'older' ? ' (older tokenizer)' : ''}</option>`).join('');
+
+const compare = (a, b) => { // Thai against English, in words
+  const r = a / b;
+  return Math.abs(r - 1) < .05 ? 'about the same number of' : r > 1 ? times(r) + ' as many' : 'fewer';
+};
+function draw() {
+  const m = M[$('model').value], [name, gen, price, win, tier] = m, mine = $('text').value === 'own';
+  const rows = mine ? own[gen].map((n, l) => n == null ? null : [[own.texts[l], n]]) : DATA[gen][$('text').value];
+  const n = rows.map(r => r && sum(r));
+  $('find').textContent = n[0] && n[1]
+    ? (n[0] === n[1] ? 'Thai and English take the same number of tokens here' : `Thai takes ${compare(n[1], n[0])} tokens ${Math.abs(n[1] / n[0] - 1) < .05 ? 'as' : n[1] < n[0] ? 'than' : 'as'} English here`)
+    : 'Your text, counted';
+  $('how').hidden = mine;
+  $('langs').innerHTML = rows.map((r, l) => r ? `<div class="lang l${l}"><b>${L[l]}</b><div class="toks" lang="${['en', 'th', 'zh'][l]}">${
+    mine ? `<div class="tok"><span>${esc(r[0][0].length > 160 ? r[0][0].slice(0, 160) + '…' : r[0][0])}</span></div>`
+         : r.map(([t, k]) => `<div class="tok"><span>${esc(t.replace(/^ /, '·'))}</span><i>${'<u></u>'.repeat(k)}</i></div>`).join('')
+    }</div><div class="n">${num(n[l])}<small>token${n[l] === 1 ? '' : 's'}</small></div><div class="usd">${usd(n[l] * (tier && n[l] > tier[0] ? tier[1] : price))}<small>to send 1M times</small></div></div>` : '').join('');
+
+  // Long document: slider is a log scale from 1,000 to 900,000 English tokens
+  const raw = 10 ** (3 + $('len').value * 2.9543 / 100), unit = 10 ** (Math.floor(Math.log10(raw)) - 1), en = Math.round(raw / unit) * unit;
+  const t = totals[gen].map(x => en * x / totals[gen][0]);
+  const rate = t.map(x => tier && x > tier[0] ? tier[1] : price), cost = t.map((x, l) => x > win ? null : x * rate[l] / 1e6);
+  $('lenout').textContent = num(en) + ' tokens in English';
+  $('len').setAttribute('aria-valuetext', num(en) + ' English tokens');
+  $('find2').textContent = t[0] > win ? 'This document is too long for this model in English'
+    : cost[1] == null ? 'This document fits in English, but not in Thai'
+    : rate[1] > rate[0] ? `The Thai version costs ${times(cost[1] / cost[0])} as much, because it passes the higher-price line`
+    : `The Thai version fills ${times(t[1] / t[0])} as much of the model's memory`;
+  $('wh').textContent = `Share of ${name}'s ${win === 1e6 ? '1M' : '200K'}-token context window`;
+  $('ch').textContent = `Cost to send it once to ${name}`;
+  $('win').innerHTML = t.map((x, l) => { const p = x / win * 100; return `<div class="row l${l}"><p><b>${L[l]}</b><b class="${p > 100 ? 'over' : ''}">${p > 100 ? "Doesn't fit" : (p < 10 ? p.toFixed(1) : Math.round(p)) + '%'}</b></p><div class="bar"><div class="fill" style="width:${Math.min(p, 100)}%"></div></div><small>${l ? 'about ' : ''}${num(+x.toPrecision(3))} tokens</small></div>`; }).join('');
+  const top = Math.max(...cost.map(c => c ?? 0), 1e-9);
+  $('cost').innerHTML = cost.map((c, l) => `<div class="row l${l}"><p><b>${L[l]}</b><b class="${c == null ? 'over' : ''}">${c == null ? 'Too long to send' : usd(c)}</b></p><div class="bar"><div class="fill" style="width:${(c ?? 0) / top * 100}%"></div></div><small class="${rate[l] > price && c != null ? 'over' : ''}">$${rate[l].toFixed(2)} per 1M tokens${tier ? (rate[l] > price ? ', the price above 100K tokens' : ', the price up to 100K tokens') : ''}</small></div>`).join('');
+}
+const step = d => { const o = $('text'); o.selectedIndex = (o.selectedIndex + d + o.length) % o.length; draw(); };
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+$('text').onchange = $('model').onchange = $('len').oninput = draw;
+$('text').value = 12; draw();
+
+// Own text works only when meter/server.py is serving the page.
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname))
+  fetch('count').then(r => r.ok && r.json()).then(r => { if (r && r.live) { $('live').hidden = false; $('static').hidden = true; } }).catch(() => {});
+$('go').onclick = async () => {
+  const texts = [0, 1, 2].map(i => $('o' + i).value);
+  if (!texts.some(t => t.trim())) { $('msg').textContent = 'Paste some text first.'; return; }
+  $('go').disabled = true; $('msg').textContent = 'Counting…';
+  try {
+    const r = await fetch('count', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({texts})}), b = await r.json();
+    if (!r.ok) throw Error(b.error);
+    own = {texts, ...b};
+    if (!$('text').querySelector('[value=own]')) $('text').insertAdjacentHTML('afterbegin', '<option value="own">Your own text</option>');
+    $('text').value = 'own'; draw(); $('msg').textContent = '';
+    $('find').scrollIntoView({block: 'center'});
+  } catch (e) { $('msg').textContent = e.message || "Couldn't count the text."; }
+  $('go').disabled = false;
+};
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

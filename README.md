@@ -6,6 +6,8 @@ A lower-resource language is one with less text available for training AI models
 - **Performance, from other studies:** research on other models found that speakers of many languages pay more for worse results [[16]](#ref-16), and that the accuracy gap between languages with much and little data grows with longer text [[7]](#ref-7). This project did not test how well Claude answers in any language.
 - **Why, not settled:** having less training data is a likely reason for both, but these studies show a link, not a proven cause. Thai is the only language here with far less web text than English and Chinese, so these counts alone can't show a pattern across lower-resource languages.
 
+To explore the counts yourself, try the [Language Cost Meter](#language-cost-meter).
+
 ## Context
 
 ### Tokens
@@ -307,6 +309,42 @@ If these ratios hold for longer text, a conversation held entirely in Thai would
 - The translations were written by Claude and have not been checked by native speakers.
 - Counts are approximate, because message overhead is estimated.
 - Token counts say nothing about how well a model answers in each language. Testing that would mean asking the same questions about matching documents in each language, at several lengths.
+
+## Language Cost Meter
+
+An interactive page that turns these counts into something you can explore. This is a first version.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="meter/screenshot-dark.png">
+  <img src="meter/screenshot-light.png" alt="The Language Cost Meter showing You like coffee. on Opus 5.6, split into token blocks: English 6 tokens, Thai 12 and Chinese 10, with the cost of sending each one a million times.">
+</picture>
+
+- **See the splits:** pick one of the 17 texts and one of the six models to see each language broken into token blocks, with its token count and cost.
+- **See the effect on long documents:** drag a slider to see how much of the context window each language fills, and what it costs to send.
+- **Count your own text:** paste the same text in up to three languages to get live counts from Claude's token counting endpoint.
+
+**Price tiers can widen the gap.** Haiku 5.5 charges five times the rate for the whole request once a prompt passes 100,000 tokens [[1]](#ref-1). A document of 59,000 tokens in English would be about 122,000 in Thai, so only the Thai version pays the higher rate and costs about 10 times as much, not twice. This is calculated from the average ratio of the 17 short texts, not measured on a real document.
+
+### Run the meter
+
+To look around with the saved counts, download the project and open `meter/index.html` in a browser.
+
+To count your own text, install `requirements.txt`, set up Claude API credentials, then run:
+
+```
+python meter/server.py
+```
+
+Open `http://localhost:8765`. Counting is free. The server only accepts connections from your own computer, and sends the text you paste to Claude's API.
+
+### Limits of the meter
+
+- **Splits are estimates.** The API returns only totals, so boundaries are worked out as described [above](#example-one-sentence-on-two-models). Where they can't be separated, the meter shows one block with several bars. It keeps "offee" as one two-token block for this reason, while the picture above shows the less certain "off" and "ee". Your own text gets counts only, not splits.
+- **The long-document part is calculated.** It assumes a long document keeps the average ratio of the 17 short texts. Real documents may differ.
+- **Costs are for input only.** They leave out the model's reply, message overhead and prompt caching. Prices and context window sizes were checked on 30 December 2026 and can change.
+- **Only Claude models and three languages** are covered.
+- **It doesn't measure quality.** It shows what text costs, not how well a model answers in each language.
+- **Native speakers have not checked the translations.**
 
 ## References
 
